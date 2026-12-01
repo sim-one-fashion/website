@@ -11,6 +11,6 @@ export const sections = {
   about: ['From Jos, Plateau State.', 'Founded by Shafiu Mashood, SIM One Fashion makes men’s clothing for individuals and fashion brands. From the first measurements to the final press, our work centres on comfort, fit and reliable production. We serve customers in Nigeria and internationally.'],
 };
 export const categories = ['Kaftans','Senator Wear','Agbada / Babanriga','Suits','Danshiki','Caps and Accessories','Ready-to-Wear'];
-export const links = [['Collection','/shop'],['Custom clothing','/custom-clothing'],['For brands','/bulk-production'],['Academy','/academy'],['Journal','/blog']];
+export const links = [['Collection','/shop'],['Custom clothing','/custom-clothing'],['For brands','/bulk-production'],['Academy','/academy'],['Blog','/blog']];
 export function media(path:string){if(path.startsWith('draft:journal/'))return '/api/journal-cover/'+encodeURIComponent(path.slice('draft:journal/'.length));return path.startsWith('/studio/')?path:publicDb.storage.from('public-media').getPublicUrl(path).data.publicUrl}
 export function money(kobo:number|null){return kobo==null?'Price on enquiry':new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:2}).format(kobo/100)}
