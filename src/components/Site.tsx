@@ -32,7 +32,36 @@ export default async function Site({parts=[],filter='',search=''}:{parts?:string
    .lte('publish_at',new Date().toISOString()).neq('slug',slug)
    .order('publish_at',{ascending:false}).limit(3)).data || [] : [];
  body=<section className="inner tall"><small>{shop?'Menswear':'News and updates'}</small><h1>{slug?(rows[0].name||rows[0].title):heading}</h1>{!slug&&<form className="filters"><input name="q" aria-label="Search" placeholder={shop?'Search the collection':'Search articles'} defaultValue={search}/><select aria-label="Category" name="category" defaultValue={filter}><option value="">All categories</option>{cats.map(c=><option key={c.id}>{c.name}</option>)}</select><button>Filter</button></form>}{!rows.length&&<p>{search||filter?'No published entries match your selection.':shop?'Contact the studio for current availability.':'Studio updates will appear here.'}</p>}<div className={slug?'detail':'grid'}>{rows.map(r=><article key={r.id}>{(slug?(r.image_paths||[r.cover_image_path]):[r.image_paths?.[0]||r.cover_image_path]).filter(Boolean).map((im:string)=><img src={media(im)} alt={r.name||r.title} key={im}/>)}{!slug&&<h3><a href={'/'+page+'/'+r.slug}>{r.name||r.title} ↗</a></h3>}<p>{shop?money(r.price_kobo):r.excerpt}</p>{slug&&<><div className="prose">{shop?r.description:<Markdown>{r.body?.text||''}</Markdown>}</div>{shop&&<a className="btn" href={contact('Hello SIM One, I am interested in '+r.name)}>Enquire about this piece ↗</a>}</>}</article>)}</div>{related.length>0&&<section aria-labelledby="related-articles"><h2 id="related-articles">Related articles</h2><ul>{related.map(post=><li key={post.slug}><a href={'/blog/'+post.slug}>{post.title}</a></li>)}</ul></section>}</section>
- }else if(page==='contact'){body=<section className="inner tall"><small>SIM One Fashion</small><h1>Contact the studio.</h1><p>{settings.address||'Jos, Plateau State, Nigeria.'}</p>{settings.whatsapp_phone&&<a className="btn" href={contact('Hello SIM One Fashion')}>Chat on WhatsApp ↗</a>} {settings.email&&<p><a href={'mailto:'+settings.email}>{settings.email}</a></p>}{settings.phone&&<p><a href={'tel:'+settings.phone}>{settings.phone}</a></p>}{!settings.whatsapp_phone&&!settings.email&&!settings.phone&&<p>Direct enquiry details are awaiting confirmation.</p>}</section>}
+ }else if(page==='contact'){
+   const phones = String(settings.phone || '').split(/[,\n]+/).map(number => number.trim()).filter(Boolean);
+   const profiles: Record<string, unknown> = settings.social_links || {};
+   const socials = [['Instagram', 'instagram'], ['TikTok', 'tiktok'], ['Facebook', 'facebook']]
+     .flatMap(([label, key]) => {
+       const value = profiles[key];
+       if (typeof value !== 'string' || !value.trim()) return [];
+       if (value.startsWith('https://') && URL.canParse(value)) {
+         const profile = new URL(value);
+         const username = profile.pathname.split('/').filter(Boolean)[0];
+         const handle = key === 'instagram' && username ? '@' + username : label;
+         return [{ label, handle, url: value }];
+       }
+       return [{ label, handle: value, url: null }];
+     });
+   body = <section className="inner tall">
+     <small>SIM One Fashion</small>
+     <h1>Contact the studio.</h1>
+     <p>{settings.address || 'Jos, Plateau State, Nigeria'}</p>
+     {phones.length > 0 && <ul aria-label="Telephone numbers">{phones.map(number =>
+       <li key={number}><a href={'tel:' + number.replace(/[^+\d]/g, '')}>{number}</a></li>
+     )}</ul>}
+     {settings.email && <p><a href={'mailto:' + settings.email}>{settings.email}</a></p>}
+     {settings.whatsapp_phone && <p><a className="btn" href={contact('Hello SIM One Fashion')}>Chat on WhatsApp</a></p>}
+     {socials.length > 0 && <ul aria-label="Social profiles">{socials.map(({ label, handle, url }) =>
+       <li key={label}>{label} · {url ? <a href={url}>{handle}</a> : handle}</li>
+     )}</ul>}
+     {!settings.whatsapp_phone && !settings.email && !phones.length && <p>Direct enquiry details are awaiting confirmation.</p>}
+   </section>;
+ }
  else{const programmes=page==='academy'?(await db.from('academy_programmes').select('*').eq('status','published')).data||[]:[];
  body=<><section className="feature service"><img src={'/studio/'+pathImages[page]+'.webp'} alt="SIM One Fashion studio concept"/><div><small>{page.replaceAll('-',' ')}</small><h1>{heading}</h1><p>{text}</p><a className="btn" href={contact('Hello SIM One, I would like information about '+page.replaceAll('-',' '))}>Enquire with the studio ↗</a></div></section>{details[page]&&<section className="inner"><h2>{page==='academy'?'What you can learn':'How it works'}</h2>{details[page].map(x=><p className="rule" key={x}>{x}</p>)}</section>}{programmes.map(p=><section className="inner" key={p.id}><h2>{p.title}</h2><p>{p.description}</p><p>{money(p.fee_kobo)} · {p.registration_details}</p><a href={contact('I want to register for '+p.title)}>Registration enquiry →</a></section>)}</>}
  return <>{settings.announcement&&<aside>{settings.announcement}</aside>}<header><a className="word" href="/">SIM ONE <b>FASHION</b></a><nav>{links.map(([t,h])=><a key={h} href={h}>{t}</a>)}</nav><a className="headerAction" href={contact('Hello SIM One Fashion')}>{settings.whatsapp_phone?'WhatsApp':'Contact'} ↗</a></header><main>{body}</main><footer><strong>SIM ONE FASHION</strong><p>…Clothing you in your comfort zone.</p><nav>{[['About','/about'],['Contact','/contact'],['48-hour production','/48-hour-production'],['Staff login','/admin']].map(([t,h])=><a key={h} href={h}>{t}</a>)}</nav></footer></>
