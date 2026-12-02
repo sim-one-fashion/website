@@ -1,6 +1,6 @@
 /* Homepage surfaces and photographic framing */
 body.home {
-  --paper: var(--sim-gold-wash);
+  --paper: var(--sim-white);
   --ink: var(--sim-black);
   --seam: var(--sim-gold-tint);
   background: var(--paper);
@@ -9,12 +9,12 @@ body.home {
 .home .elementor.elementor-22130 .elementor-element-5d0d845 {
   width: calc(100% - clamp(20px, 3vw, 48px));
   margin: clamp(10px, 1.5vw, 24px) auto;
-  background: var(--sim-gold-wash) !important;
+  background: var(--paper) !important;
   border-radius: clamp(18px, 2vw, 32px);
   overflow: hidden;
 }
 .home .elementor.elementor-22130 .sim-hero-copy {
-  background: linear-gradient(130deg, var(--sim-gold-wash), var(--sim-gold-wash));
+  background: var(--paper);
 }
 .home .elementor.elementor-22130 .elementor-element-a9d42e0 .elementor-heading-title span:not(.sim-hero-first) {
   color: var(--sim-gold-ink);
@@ -121,4 +121,12 @@ body.home {
 
   .home main p { letter-spacing: normal; }
   .home .sim-home-blog-card-copy p { line-height: 1.4; }
+}
+
+.home .sim-store-hero-images { position: relative; isolation: isolate; }
+.home .sim-store-hero-images img { position: absolute; inset: 0; }
+.home .sim-reviews { background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .home .sim-home-products article { transition: transform 200ms ease; }
+  .home .sim-home-products article:hover { transform: translateY(-3px); }
 }
