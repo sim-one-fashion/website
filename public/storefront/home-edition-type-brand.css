@@ -1,0 +1,124 @@
+/* Homepage surfaces and photographic framing */
+body.home {
+  --paper: var(--sim-gold-wash);
+  --ink: var(--sim-black);
+  --seam: var(--sim-gold-tint);
+  background: var(--paper);
+  color: var(--ink);
+}
+.home .elementor.elementor-22130 .elementor-element-5d0d845 {
+  width: calc(100% - clamp(20px, 3vw, 48px));
+  margin: clamp(10px, 1.5vw, 24px) auto;
+  background: var(--sim-gold-wash) !important;
+  border-radius: clamp(18px, 2vw, 32px);
+  overflow: hidden;
+}
+.home .elementor.elementor-22130 .sim-hero-copy {
+  background: linear-gradient(130deg, var(--sim-gold-wash), var(--sim-gold-wash));
+}
+.home .elementor.elementor-22130 .elementor-element-a9d42e0 .elementor-heading-title span:not(.sim-hero-first) {
+  color: var(--sim-gold-ink);
+  text-decoration: none;
+}
+.home .elementor.elementor-22130 .sim-hero-actions .elementor-button {
+  color: var(--ink);
+  background: var(--sim-gold-wash);
+  border: 1px solid var(--sim-gold-rule);
+  border-radius: var(--sim-button-radius);
+}
+.home .elementor.elementor-22130 .sim-hero-actions .elementor-button:is(:hover,:focus-visible) {
+  color: white;
+  background: var(--ink);
+}
+.home .elementor.elementor-22130 .elementor-element-f670550 {
+  background: var(--sim-gold-tint) !important;
+  padding: clamp(8px, 1.2vw, 18px);
+}
+.home .sim-store-hero-images { border-radius: 14px; }
+.home .sim-product-heading {
+  border-bottom: 1px solid var(--seam);
+  margin-bottom: 1rem;
+  padding-bottom: .45rem;
+}
+.home .sim-home-products article {
+  min-width: 0;
+  padding: clamp(6px, .8vw, 12px);
+  border: 1px solid var(--seam);
+  border-radius: 16px;
+  background: var(--sim-white);
+}
+.home .sim-home-products article img {
+  display: block;
+  border-radius: 10px;
+  aspect-ratio: 4 / 5;
+  background: var(--sim-gold-wash);
+}
+.home .sim-home-products article img[src$="jalabia.jpg"] { object-fit: contain; }
+.home .sim-home-products h3 {
+  margin: .7rem .25rem .25rem;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+}
+.home .sim-home-products .store-buy { margin: .4rem .25rem .2rem; }
+.home .sim-shipping-info {
+  border-top: 1px solid var(--seam);
+  padding-top: 1.25rem;
+}
+.home .sim-home-blog-stories article > a { background: var(--sim-white); border-color: var(--seam); }
+@media (max-width: 767px) {
+  .home .sim-home-products { gap: 14px 10px; }
+  .home .sim-home-products article { border-radius: 12px; }
+  .home .sim-home-products article img { border-radius: 7px; }
+}
+
+.home :is(.sim-home-blog, .sim-reviews, .sim-shipping-info, .sim-home-testimonial, .sim-store-items) {
+  max-width: 68rem;
+}
+
+.home .sim-home-blog {
+  margin-block: clamp(1.75rem, 4vw, 3rem);
+  padding: clamp(1rem, 2.3vw, 1.625rem);
+  border: 1px solid var(--seam);
+  border-radius: 16px;
+  background: var(--sim-white);
+}
+
+.home .sim-home-blog-stories:has(> article:only-child) {
+  grid-auto-columns: min(100%, 42rem);
+  justify-content: start;
+}
+
+.home .sim-home-blog-stories article:only-child .sim-home-blog-card-copy { align-self: center; }
+
+.home .sim-home-blog-stories article:only-child h3 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 560px) {
+  .home .sim-home-blog-stories article:only-child > a {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+
+  .home .sim-home-blog-stories article:only-child img {
+    height: 100%;
+    max-height: 12rem;
+  }
+}
+
+.home .sim-store-hero-images { aspect-ratio: 5 / 4; }
+
+@media (min-width: 768px) {
+  .home .sim-home-products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  body.home main {
+    font-size: 1rem;
+    line-height: 1.45;
+    letter-spacing: normal;
+  }
+
+  .home main p { letter-spacing: normal; }
+  .home .sim-home-blog-card-copy p { line-height: 1.4; }
+}

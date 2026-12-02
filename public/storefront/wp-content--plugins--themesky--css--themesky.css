@@ -1,0 +1,1696 @@
+/*
+	1. SHORTCODE HOT DEAL
+	2. SHORTCODE BANNER
+	3. SHORTCODE LOGO SLIDER
+	4. SHORTCODE PRODUCT
+	5. SHORTCODE TESTIMONIAL 
+	6. SHORTCODE TEAM MEMBER
+	7. SHORTCODE PRODUCT BRANDS
+	8. SHORTCODE TAB PRODUCTS
+	9. SHORTCODE SUBSCRIPTION
+	10. SHORTCODE PRODUCTS CATEGORIES LIST
+	11. SHORTCODE PRODUCTS DEALS
+	12. SHORTCODE COUPONS
+	13. SHORTCODE SOCIAL
+	14. SHORTCODE BLOG
+	15. SHORTCODE INSTAGRAM
+	16. SHORTCODE CATEGORIES
+	17. SHORTCODE IMAGE BOX
+	18. SHORTCODE IMAGE COMPARE
+	19. SHORTCODE GROUPED PRODUCT
+	20. SHORTCODE FILTERED PRODUCT
+*/
+/*-------------------------------------------------------------------------------------------------------------------
+	EFFECTS
+---------------------------------------------------------------------------------------------------------------------*/
+.animated{-webkit-animation-duration: 1s;animation-duration: 1s;-webkit-animation-fill-mode: both;animation-fill-mode: both }@-webkit-keyframes fadeIn{0%{opacity: 0}100%{opacity: 1}}@keyframes fadeIn{0%{opacity: 0}100%{opacity: 1}}
+.fadeIn{-webkit-animation-name: fadeIn;animation-name: fadeIn }@-webkit-keyframes fadeOut{0%{opacity: 1}100%{opacity: 0}}@keyframes fadeOut{0%{opacity: 1}100%{opacity: 0}}
+.fadeOut{-webkit-animation-name: fadeOut;animation-name: fadeOut }
+.ts-effect-image{text-align: center;backface-visibility: hidden;-webkit-backface-visibility: hidden;}
+.ts-effect-image .image-link{display: block;position: relative;max-width: 100%;overflow: hidden;}
+/*-------------------------------------------------------------------------------------------------------------------
+	1. SHORTCODE HOT DEAL
+---------------------------------------------------------------------------------------------------------------------*/
+.counter-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-start;
+}
+.counter-wrapper > div {
+	font-size: 50px;
+	line-height: 1;
+	font-family: var(--ts-font-2-family);
+	font-weight: var(--ts-font-2-weight);
+	text-align: center;
+}
+.counter-wrapper .dots {
+	color: var(--ts-gray-color);
+	font-family: var(--ts-font-2-family);
+	font-weight: var(--ts-font-2-weight);
+}
+.counter-wrapper .number-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.counter-wrapper .ref-wrapper {
+	font-size: var(--ts-font-2-size);
+	color: var(--ts-gray-color);
+	margin-top: 4px;
+	line-height: 20px;
+	text-align: center;
+}
+.dots-inside .counter-wrapper > * {
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-template-rows: auto auto;
+	justify-content: center;
+	align-items: center;
+}
+.dots-inside .counter-wrapper > *:last-child {
+	grid-template-columns: auto;
+	grid-template-rows: auto;
+}
+.dots-inside .counter-wrapper > div .number-wrapper{
+	display: flex;
+	flex-direction: column; 
+	justify-content: center;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	2. SHORTCODE BANNER
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-banner,
+.ts-banner * {
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+} 
+.ts-banner {
+	overflow: hidden;
+	width: 100%;
+	position: relative;
+}
+.ts-banner .banner-wrapper {
+	position: relative;
+	overflow: hidden;
+}
+.ts-banner .banner-wrapper > a {
+	position: absolute;
+	inset: 0;
+	z-index: 6;
+}
+.ts-banner .box-content h2 {
+	line-height: 1.2;
+}
+.ts-banner-button a.button {
+	display: inline-block;
+}
+.banner-wrapper > * {
+	position: relative; 
+	z-index: 3;
+}
+.ts-banner .background-overlay {
+	height: 100%;
+	width: 100%;
+	top: 0;left: 0;
+	position: absolute;
+	z-index: 4;
+}
+.ts-banner .banner-bg img {
+	position: relative;
+	margin: 0 auto;
+	width: 100%;
+}
+.ts-banner .box-content {
+    position: absolute;
+    padding: 30px;
+    z-index: 5;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.box-content .content-text {
+	display: flex;
+	flex-direction: column;
+}
+.ts-banner .content-text span {
+	color: var(--ts-primary-color);
+}
+.margin-button-auto .box-content .content-text {
+	height: 100%;
+	width: 100%;
+}
+.button-diagonal-angle.margin-button-auto .ts-banner-button {
+	margin-top: auto;
+	margin-left: auto;/* rtl */
+}
+.button-bottom.margin-button-auto .ts-banner-button {
+	margin-top: auto;
+}
+.ts-banner .banner-bg .mobile-banner{
+	display: none;
+}
+
+/*** Effects Banner ***/
+.ts-banner img.bg-image{
+	transition: 0.3s ease 0s;
+}
+.eff-grow-rotate:hover img.bg-image,
+.eff-zoom-in:hover img.bg-image{
+	transform: scale(1.12,1.12);
+}
+.eff-grow-rotate img.bg-image{
+	transform: rotate(0deg) scale(1,1);
+	transition: 0.3s ease 0s;
+}
+.eff-grow-rotate:hover img.bg-image{
+	transform: rotate(3deg) scale(1.12);
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	3. SHORTCODE LOGO SLIDER
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-shortcode.ts-logo-slider-wrapper .items .item > a {width: 100%;}
+.ts-logo-slider-wrapper .items .item {min-height: 48px;}
+.ts-logo-slider-wrapper .items .item,
+.ts-logo-slider-wrapper .items .item > a {
+	display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    justify-content: center;
+}
+.ts-logo-slider-wrapper.item-border .items,
+.ts-logo-slider-wrapper.item-border:not(.ts-slider) .items {
+	gap: 0;
+	overflow: hidden;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+.ts-logo-slider-wrapper.item-border .items {
+	border-width: 1px; 
+	border-style: solid; 
+}
+.ts-logo-slider-wrapper.item-border .items .item {
+	min-height: 100px;
+	position: relative;
+	padding: 0 !important;
+}
+.ts-logo-slider-wrapper.item-border .items .item:before {
+	position: absolute;
+	content: "";
+	border-width: 0 1px 0 0;
+	border-style: solid;
+	right: -1px;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	z-index: 1;
+}
+.ts-logo-slider-wrapper.item-border .items .item:after {
+	position: absolute;
+	bottom: -1px;
+	left: 0;
+	right: 0;
+	border-width: 1px 0 0 0;
+	border-style: solid;
+	height: 1px;
+	content: "";
+	z-index: 1;
+}
+.ts-logo-slider-wrapper .item:not(:hover) img {opacity: 0.6;}
+.ts-logo-slider-wrapper.style-filter .item:not(:hover) img {opacity: 1; filter: grayscale(1);}
+.ts-logo-slider-wrapper .item img {transition: 200ms ease;}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	4. SHORTCODE PRODUCT
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-shortcode {position: relative; clear: both; overflow: hidden}
+.ts-product:not(.ts-slider) {
+	overflow: visible;
+}
+.ts-shortcode .shortcode-heading-wrapper h3:empty, 
+.ts-shortcode .shortcode-heading-wrapper .shortcode-title:empty {
+	margin-bottom: 0;
+	padding-bottom: 0; 
+	border: 0;
+}
+.ts-shortcode .column-tabs,
+.ts-shortcode .shortcode-heading-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+}
+.ts-product-in-category-tab-wrapper .column-tabs {
+	justify-content: flex-start;
+}
+.ts-product-in-category-tab-wrapper .tabs {
+	margin-left: auto;/* rtl */
+} 
+.ts-shortcode.show-counter-today .shortcode-heading-wrapper {
+	justify-content: flex-start;
+	gap: 0 60px;
+	align-items: baseline;
+}
+.ts-shortcode.show-counter-today .shortcode-title {
+	flex: none;
+}
+.show-counter-today .counter-wrapper > div {
+	display: flex;
+	align-items: baseline;
+	gap: 0 5px;
+	color: var(--ts-heading-color);
+}
+.show-counter-today .counter-wrapper .dots {
+	color: var(--ts-heading-color);
+}
+.show-counter-today .counter-wrapper .ref-wrapper {
+	color: var(--ts-heading-color);
+	font-size: 20px;
+}
+.column-tabs * {
+	color: inherit;
+}
+.tab-line.ts-product-in-product-type-tab-wrapper .column-tabs,
+.tab-line.ts-shortcode .column-tabs,
+.title-line.ts-shortcode .shortcode-heading-wrapper {
+	padding-bottom: 22px;
+	border-width: 0 0 1px 0;
+	border-style: solid;
+}
+/*** Shop more button ***/
+.ts-shortcode .shop-more {
+	text-align: center;
+	margin: 60px 0 0;
+}
+.ts-shortcode .shop-more .shop-more-button {
+	display: inline-block;
+}
+
+/*** Meta Product On Thumbnail ***/
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .products .product:not(.product-category) .meta-wrapper {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	text-align: start;
+	padding: 40px;
+	margin: 0;
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .products .product .product-name {
+	font-size: var(--ts-h4-font-size);
+	line-height: var(--ts-h4-line-height);
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product .product-label {
+	right: 40px;/* rtl */
+	left: auto;
+	top: 40px;
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .products .product .product-name {
+	margin-bottom: auto;
+}
+.product-text-center .meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .meta-wrapper .price {
+	font-size: var(--ts-h5-font-size);
+	line-height: var(--ts-h5-line-height);
+	color: var(--ts-heading-color);
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .products .product .price del {
+	font-size: var(--ts-h5-font-size);
+	line-height: var(--ts-h5-line-height);
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .meta-wrapper .price,
+.meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .meta-wrapper .short-description {
+	padding-right: 100px;/* rtl */
+}
+.product-text-center .meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .meta-wrapper .woocommerce-product-rating, 
+.product-text-center .meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .meta-wrapper .price, 
+.product-text-center .meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .meta-wrapper .color-swatch {
+	justify-content: flex-start;
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .thumbnail-wrapper .product-group-button{
+	bottom: 40px;
+	right: 40px;/* rtl */
+	top: auto;
+	left: auto;
+}
+body .ts-product.ts-slider.meta-on-thumbnail:not(.hide-counter-today):not(.show-counter-today) .swiper-button-prev {
+	left: 30px;/* rtl */
+}
+body .ts-product.ts-slider.meta-on-thumbnail:not(.hide-counter-today) .swiper-button-next {
+	right: 30px;/* rtl */
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .thumbnail-wrapper .product-group-button {
+	flex-direction: row;
+}
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product-wrapper .product-group-button > div,
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product-wrapper:hover .product-group-button > div{
+	visibility: visible;
+	opacity: 1;
+	-webkit-animation: none;
+	-moz-animation: none;
+	animation: none;
+	display: block;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div a {
+	color: var(--ts-heading-color) !important;
+	background: transparent !important;
+	border-color: transparent !important;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div a:after{
+	font-size: 22px;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div.quickshop a:after {
+	font-size: 20px;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button div a.added:after	{
+	font-size: 26px;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .thumbnail-wrapper .product-group-button {
+	gap: 0 10px !important;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div:hover a, 
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div .button.loading, 
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div a.loading {
+	background: transparent !important;
+	border-color: transparent !important;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div a.loading:after, 
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div .button.loading:after, 
+.woocommerce.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div a.loading:after {
+	border-color: var(--ts-border);
+	border-top-color: var(--ts-heading-color);
+	width: 22px;
+	height: 22px;
+	margin-top: -11px;
+	margin-left: -11px;
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button div .button-tooltip {
+	left: 50%;
+	right: auto;
+	bottom: calc(100% + 10px);
+	top: auto;
+	transform: translate(-50%,0);
+}
+.meta-on-thumbnail:not(.hide-counter-today) .product-group-button > div a .button-tooltip:after {
+	border-color: var(--ts-btn-thumbnail-hover-bg) transparent transparent transparent;
+	left: 50%;
+	right: auto;
+	bottom: -6px;
+	top: auto;
+	transform: translateX(-50%);
+}
+.product-hover-style-v2 .meta-on-thumbnail:not(.hide-counter-today) .product-group-button-meta {
+	display: none;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	5. SHORTCODE TESTIMONIAL 
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-testimonial-wrapper blockquote {
+	display: flex;
+	flex-flow: column wrap;
+	background: transparent;
+	padding: 0;
+	text-align: start;
+}
+.hide-quote-icon blockquote:before,
+.hide-quote-icon blockquote:after {
+	display: none;
+}
+.ts-aligncenter .ts-testimonial-wrapper .content {
+	text-align: center;
+}
+.ts-alignright .ts-testimonial-wrapper .content {
+	text-align: right;
+}
+.ts-alignleft .ts-testimonial-wrapper .content {
+	text-align: left;
+}
+.ts-aligncenter .ts-testimonial-wrapper blockquote {
+	margin-left: auto;
+	margin-right: auto;
+}
+.ts-alignright .ts-testimonial-wrapper blockquote {
+	margin-left: auto;
+}
+.ts-alignleft .ts-testimonial-wrapper blockquote {
+	margin-right: auto;
+}
+.testimonial-meta {
+	display: flex;
+	gap: 30px;
+	margin-top: 30px;
+}
+.style-2 .testimonial-meta {
+	gap: 20px;
+}
+.ts-testimonial-wrapper.style-2 blockquote .rating {
+	margin-bottom: 20px;
+}
+.testimonial-meta .meta-right { 
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	font-size: var(--ts-font-size);
+	direction: ltr;
+	gap: 2px;
+	justify-content: center;
+}
+.ts-testimonial-wrapper.style-2 .testimonial-meta {
+	padding-top: 30px;
+	margin-top: 25px;
+	border-width: 1px 0 0 0;
+	border-style: solid;
+}
+.columns-1 .no-avatar.testimonial-meta .meta-right{
+	gap: 8px
+}
+.columns-1.hidden-quote-icon .no-avatar.testimonial-meta .meta-right{
+	gap: 5px
+}
+.testimonial-meta .meta-right * {
+	line-height: 20px;
+}
+.ts-aligncenter .ts-testimonial-wrapper .testimonial-meta {
+	justify-content: center;
+}
+.ts-alignleft .ts-testimonial-wrapper .testimonial-meta {
+	justify-content: flex-start;
+}
+.ts-alignright .ts-testimonial-wrapper .testimonial-meta {
+	justify-content: flex-end;
+}
+.ts-testimonial-wrapper .meta-right .rating {
+	margin-bottom: 8px;
+}
+.ts-aligncenter .testimonial-meta.no-avatar {
+	text-align: center;
+}
+.testimonial-meta .meta-right .author {
+	font-family: var(--ts-font-2-family);
+	font-weight: var(--ts-font-2-weight);
+}
+.testimonial-meta .meta-right .role {
+	font-size: var(--ts-font-2-size);
+}
+.ts-testimonial-wrapper .image {width: 75px;}
+.ts-testimonial-wrapper.style-2 .image {width: 50px;}
+.ts-testimonial-wrapper .image img {border-radius: 50%;}
+.ts-testimonial-wrapper .swiper-horizontal > .swiper-pagination-bullets {
+	margin-top: 40px;
+}
+.elementor-widget-ts-testimonial:not(.ts-aligncenter) blockquote:before {
+	display: none;
+}
+.elementor-widget-ts-testimonial:not(.ts-aligncenter) blockquote:after {
+	transform: rotate(180deg);
+	bottom: 20px;
+	right: 6%;/* rtl */
+	font-size: 6.5em;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	6. SHORTCODE TEAM MEMBER
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-team-members .team-content,
+.ts-team-members .team-info {
+	display: flex;
+	flex-flow: column wrap;
+	align-items: center;
+	gap: 22px;
+}
+.ts-team-members .team-info {gap: 2px;}
+.ts-team-members .team-info > * {margin: 0; padding: 0;}
+.ts-team-members .team-info .name {
+	font-size: var(--ts-h6-font-size);
+	line-height: var(--ts-h6-line-height);
+}
+.ts-team-members .team-info > .member-social {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px;
+	font-size: 25px;
+	margin-top: 4px;
+}
+.ts-team-members .team-info .name a:hover {
+	color: var(--ts-primary-color);
+}
+.ts-team-members .team-info .member-social a {text-decoration: none; color: inherit;}
+.ts-team-members .team-info .member-social a:hover {color: var(--ts-primary-color);}
+.ts-team-members .image-thumbnail a {
+	position: relative;
+	display: block;
+}
+.ts-team-members .image-thumbnail a:before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 2;
+	display: block;
+	width: 100%;
+	height: 100%;
+	background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5)); 
+	opacity: 0;
+	transition: 200ms ease;
+}
+.ts-team-members .image-thumbnail a:hover:before{
+	opacity: 1;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	7. SHORTCODE PRODUCT BRANDS
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-product-brand-wrapper .item > a {
+	padding: 30px 10px;
+    background: var(--ts-brand-bg);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-radius: 10px;
+    align-items: center;
+    min-height: 130px;
+}
+.ts-product-brand-wrapper .item a:not(:hover) img {
+	opacity: 0.2;
+}
+.ts-product-brand-wrapper .item a img {
+	max-height: 50px;
+	width: auto;
+	transition: 200ms ease;
+}
+.ts-product-brand-wrapper .meta-wrapper {
+	margin-top: 7px;
+	text-align: center;
+	padding: 0;
+	line-height: 1.3;
+	display: flex;
+	flex-flow: column wrap;
+	gap: var(--ts-meta-gap);
+}
+.ts-product-brand-wrapper .meta-wrapper .heading-title {
+	margin-bottom: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	8. SHORTCODE TAB PRODUCTS
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-shortcode .column-tabs, 
+.ts-shortcode .shortcode-heading-wrapper,
+.ts-filtered-product-wrapper .filter-wrapper {
+	margin-bottom: 40px;
+	gap: 5px 20px;
+}
+.ts-shortcode .shortcode-title {
+	flex: 1;
+	margin-bottom: 0;
+}
+.tab-center .column-tabs{
+	gap: 32px;
+}
+.ts-shortcode .column-tabs ul.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 30px;
+}
+.tab-center .column-tabs ul.tabs {
+	gap: 10px 50px;
+}
+.tab-center .heading-tab {
+	text-align: center;
+	width: 100%;
+}
+.tab-center .column-tabs ul.tabs {
+	justify-content: center;
+	width: 100%;
+}
+.ts-shortcode:not(.no-title) .column-tabs ul.tabs li {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	transition: color 250ms ease;
+	position: relative;
+}
+.ts-shortcode:not(.no-title) .column-tabs ul.tabs li:after {
+	content: '';
+  	position: absolute;
+  	bottom: -2px;
+  	left: 50%;
+	right: 50%;
+  	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-color: var(--ts-heading-color);
+  	display: block;
+	transition: 100ms ease;
+}
+.ts-shortcode:not(.no-title) .column-tabs ul.tabs li.current:after,
+.ts-shortcode:not(.no-title) .column-tabs ul.tabs li:hover:after{
+	left: -8px;
+	right: -8px;
+}
+.ts-shortcode .column-tabs ul.tabs li:hover,
+.ts-shortcode .column-tabs ul.tabs li.current {
+	color: var(--ts-primary-color);
+}
+.ts-shortcode .column-tabs ul.tabs li:after {
+	border-color: var(--ts-primary-color);
+}
+.ts-shortcode .column-tabs ul.tabs li:hover {
+	cursor: pointer;
+}
+.ts-shortcode .column-tabs ul.tabs li.current {
+	cursor: default;
+}
+.column-tabs .shop-more {
+	margin-left: auto; /* rtl */
+}
+.column-tabs ul.tabs,
+.column-tabs .heading-tab .heading-title {
+	margin-bottom: 0 !important;
+}
+.column-tabs ul.tabs {
+	display: flex; 
+	flex-wrap: wrap; 
+	gap: 30px 76px;
+}
+.column-tabs ul.tabs li {
+	list-style: none;
+	padding: 0;
+}
+.column-tabs ul.tabs li span.count {
+	text-transform: none;
+}
+.column-content .shop-more {
+	text-align: center;
+}
+.ts-product-in-category-tab-wrapper .column-products {
+	display: flex; 
+	flex-flow: column wrap;
+	gap: var(--ts-h-gap);
+}
+.ts-shortcode .tab-banner {
+	grid-column: span 2;
+	overflow: hidden;
+	display: inline-grid;
+	position: relative;
+	align-self: flex-start;
+}
+.ts-shortcode .tab-banner img {
+	border-radius: 10px;
+}
+.ts-shortcode .tab-banner:before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	z-index: 2;
+	display: block;
+	width: 50%;
+	height: 100%;
+	background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,.1) 100%);transform: skewX(-25deg);
+}
+.ts-shortcode .tab-banner:hover:before {
+	-webkit-animation: shine 1.2s;
+	animation: shine 1.2s;
+}
+
+/*** Fix loading ***/
+.woocommerce .column-products.loading .products {transition: 300ms ease 0s;}
+.column-products.loading:after {top: 35%;}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	9. SHORTCODE SUBSCRIPTION
+---------------------------------------------------------------------------------------------------------------------*/
+.mailchimp-subscription .newsletter {
+	margin-bottom: 24px;
+}
+.style-horizontal .mailchimp-subscription .newsletter {
+	margin-bottom: 0;
+}
+.ts-mailchimp-subscription-shortcode .mailchimp-subscription .widget-title {
+	margin-bottom: 10px;
+}
+.mailchimp-subscription .newsletter p {
+	margin-bottom: 0;
+}
+.mc4wp-form .subscribe-email {
+	position: relative;
+	overflow:hidden;
+}
+.mc4wp-form .subscribe-email input[type="email"] {
+	margin: 0;
+}
+.mc4wp-form .subscribe-email a {
+	color: inherit;
+}
+div:not(.ts-mailchimp-subscription-shortcode) > div > .subscribe-widget .subscribe-email .button {
+	position: relative;
+	margin-top: 10px;
+}
+.subscribe-email .button i{
+	display: none
+}
+.mailchimp-subscription {
+	display: flex;
+	flex-flow: column wrap;
+}
+.style-horizontal .mailchimp-subscription {
+	flex-direction: row;
+	gap: 5vw;
+	align-items: flex-end;
+}
+.style-horizontal .mailchimp-subscription .widget-title-wrapper {
+	margin: 0 0 -5px 0;
+}
+.style-horizontal .mailchimp-subscription .subscribe-widget {
+	flex: 1;
+	max-width: 790px;
+	margin-left: auto;/* rtl */
+}
+.style-horizontal.style-button-text form .subscribe-email {
+	display: flex;
+	justify-content: space-between;
+}
+form .subscribe-email button {
+	white-space: nowrap;
+	position: relative;
+	margin-top: 10px;
+}
+form .processing button {
+	color: transparent !important;
+}
+.ts-mailchimp-subscription-shortcode.style-button-icon .subscribe-email .button {
+	position: absolute;
+	background: transparent;
+	border-width: 0;
+	padding: 0;
+	width: 50px;
+	top: 0;
+	bottom: 0;
+	right: 0;/* rtl */
+	line-height: 100%;
+	margin: 0;
+	font-size: 0 !important;
+	color: var(--ts-heading-color);
+}
+.ts-mailchimp-subscription-shortcode.style-horizontal .subscribe-email .button {
+	margin: 0 0 0 10px;/* rtl */
+}
+.ts-mailchimp-subscription-shortcode.style-button-icon .subscribe-email .button:hover {
+	color: var(--ts-primary-color);
+}
+.style-button-icon .subscribe-email .button:hover{
+	-webkit-animation: ts-shake 2s linear infinite;
+	animation: ts-shake 2s linear infinite;
+}
+.style-button-icon .mailchimp-subscription .processing button.button {
+	-webkit-animation: none !important;
+	animation: none !important;
+}
+.ts-mailchimp-subscription-shortcode.style-button-icon .subscribe-email .button i {
+	display: block;
+	font-size: 20px;
+}
+.ts-mailchimp-subscription-shortcode .subscribe-email input[type="email"] {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+.ts-mailchimp-subscription-shortcode.style-button-icon .subscribe-email input[type="email"] {
+	padding-left: 20px;
+	padding-right: 50px;/* rtl */
+}
+.ts-mailchimp-subscription-shortcode.style-input-line .subscribe-email input[type="email"] {
+	border-width: 0 0 1px 0;
+	padding-left: 10px;
+	padding-right: 10px;
+}
+.ts-mailchimp-subscription-shortcode.style-input-line.style-button-icon .subscribe-email input[type="email"] {
+	padding-left: 0;
+	padding-right: 40px;
+	background: transparent;
+	border-radius: 0 !important;
+}
+.ts-mailchimp-subscription-shortcode.style-input-line.style-button-icon .subscribe-email .button {
+	text-align: end;
+}
+.ts-mailchimp-subscription-shortcode.style-horizontal.style-button-icon .subscribe-email input[type="email"] {
+	letter-spacing: var(--ts-letter-spacing);
+	font-size: var(--ts-font-size);
+}
+.ts-mailchimp-subscription-shortcode.style-input-line.style-button-icon .subscribe-email .button {
+	width: 40px;
+}
+.ts-mailchimp-subscription-shortcode.style-button-icon .processing .button i {
+	display: none;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	10. SHORTCODE PRODUCTS CATEGORIES LIST
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-list-of-product-categories-wrapper {
+	display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+	gap: 30px;
+}
+.ts-list-of-product-categories-wrapper .list-categories {
+	flex: 1;
+	flex-direction: column;
+	gap: 20px;
+	margin: 0;
+}
+.ts-list-of-product-categories-wrapper .list-categories ul{
+	margin: 0;
+	padding: 0;
+	display: flex;
+    flex-wrap: wrap;
+}
+.ts-list-of-product-categories-wrapper.style-button .list-categories ul {
+	display: grid;
+	grid-template-columns: repeat(5,1fr);
+	justify-content: center;
+}
+.ts-list-of-product-categories-wrapper .list-categories ul li a {
+	color: inherit;
+	display: flex;
+	align-items: baseline;
+	gap: 5px;
+	justify-content: center;
+}
+body .ts-list-of-product-categories-wrapper.style-button .list-categories ul li a {
+	padding-left: 20px;
+	padding-right: 20px;
+}
+.style-button .list-categories a:hover span {
+	text-decoration: none !important;
+}
+.style-simple-2 .list-categories ul li a{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	text-align: center;
+	align-items: center;
+}
+.ts-list-of-product-categories-wrapper .list-categories ul li a span{
+	position: relative;
+}
+.ts-list-of-product-categories-wrapper:not(.style-button) .list-categories ul li a span:first-child:before{
+	position: absolute;
+	left: 50%;
+	right: 50%;
+	bottom: 0;
+	border-width: 2px 0 0 0;
+	border-style: solid;
+	height: 2px;
+	content: "";
+	transition: 250ms ease 0s;
+}
+.ts-list-of-product-categories-wrapper:not(.style-button) .list-categories ul li a:hover span:first-child:before {
+	left: 0;
+	right: 0;
+}
+.ts-list-of-product-categories-wrapper .list-categories ul li a:hover {
+	color: var(--ts-primary-color);
+	text-decoration: none;
+}
+.ts-list-of-product-categories-wrapper .list-categories ul li {
+	list-style: none;
+	padding: 0;
+}
+.style-simple-1 .list-categories ul li span {
+	display: inline-flex;
+}
+.style-simple-1 .list-categories ul li span.count:before {
+	content: "(";
+}
+.style-simple-1 .list-categories ul li span.count:after {
+	content: ")";
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	11. SHORTCODE PRODUCTS DEALS
+---------------------------------------------------------------------------------------------------------------------*/
+.meta-wrapper .counter-wrapper {
+	gap: 10px;
+}
+.product-text-center .woocommerce div.summary .counter-wrapper,
+.product-text-center .meta-wrapper .counter-wrapper{
+	justify-content: center;
+}
+.meta-wrapper .ts-countdown {
+	padding: 10px 0;
+}
+.meta-wrapper .ts-countdown .counter-wrapper {
+	gap: 10px;
+}
+.meta-wrapper .counter-wrapper > div {
+    padding: 5px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+	flex-flow: column;
+    align-items: center;
+    justify-content: center;
+	font-size: var(--ts-h6-font-size);
+	line-height: var(--ts-h6-line-height);
+}
+.meta-wrapper .counter-wrapper .ref-wrapper {
+	margin-top: 0;
+	font-size: 10px;
+	line-height: 14px;
+	text-transform: uppercase;
+}
+.meta-wrapper .counter-wrapper > div {
+	background: var(--ts-primary-color);
+    color: var(--ts-text-in-primary-color);
+	border-radius: var(--ts-input-button-radius);
+}
+.meta-wrapper .counter-wrapper .ref-wrapper {
+    color: var(--ts-text-in-primary-color);
+}
+.product .meta-wrapper .counter-wrapper .number-wrapper {
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	border-radius: 0;
+	background: transparent;
+    color: inherit;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	12. SHORTCODE COUPONS
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-coupon-wrapper {
+	--c: var(--ts-text-color);
+	--hc: var(--ts-primary-color);
+}
+.coupon-code {
+	min-width: 207px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+    line-height: 1.1;
+	font-weight: bold;
+	position: relative;
+	transition: 250ms ease 0s;
+}
+.coupon-code:hover {
+	cursor: pointer; 
+}
+.coupon-code.loading .copy-message {
+	display: block;
+	transition: 150ms ease 0s;
+}
+.coupon-code.loading > span:first-child {
+	display: none;
+}
+.coupon-code .copy-message {
+	content: "";
+	display: inline-block;
+	vertical-align: middle;
+	display: none;
+}
+@keyframes dash {
+    to {
+        background-position: 100% 0%, 0% 100%, 0% 0%, 100% 100%;
+    }
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	13. SHORTCODE SOCIAL
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-social-icons-elementor-widget .shortcode-heading-wrapper {
+	margin: 0 0 18px 0;
+	text-align: start;
+}
+.ts-social-icons-elementor-widget {
+	overflow: hidden;
+}
+.ts-social-icons-elementor-widget .list-items {
+	margin: -20px -20px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+}
+.ts-social-icons-elementor-widget .list-items > span {
+	margin: 20px 20px 0 0;
+	display: block;
+}
+.ts-social-icons-elementor-widget.style-vertical .list-items > span {
+	width: 100%;
+}
+.ts-social-icons-elementor-widget .elementor-icon.elementor-social-icon {
+	width: auto;
+	height: auto;
+	line-height: 30px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: transparent;
+	text-align: center;
+	border-width: 1px;
+	border-style: solid;
+	border-color: transparent;
+	transition: 150ms ease 0s;
+}
+body.image-button-radius .ts-social-icons-elementor-widget .elementor-icon.elementor-social-icon {
+	border-radius: 10px;
+}
+.elementor-icon.elementor-social-icon span {
+	line-height: 20px;
+}
+.elementor-icon.elementor-social-icon * {
+	transition: inherit;
+}
+.ts-social-icons-elementor-widget .elementor-icon i, 
+.ts-social-icons-elementor-widget .elementor-icon svg {
+	width: auto;
+	height: auto;
+}
+.ts-social-icons-elementor-widget .elementor-social-icon:hover {
+	opacity: 1;
+	text-decoration: none;
+}
+.ts-social-icons-elementor-widget .elementor-social-icon i:before {
+	position: static;
+}
+.ts-social-icons-elementor-widget .social-name {
+	margin-left: 10px;/* rtl */
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	14. SHORTCODE BLOG
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-blogs[class*="item-overlap"] .item:not(.video):not(.audio) .entry-content {
+	position: absolute;
+	top: 30px;
+	bottom: 24px;
+	left: 30px;
+	right: 30px;
+	z-index: 2;
+	margin: 0 !important;
+	flex-direction: column;
+	display: flex;
+	justify-content: flex-end;
+}
+.ts-blogs[class*="item-overlap"] .entry-meta-top{
+	letter-spacing: 2px;
+}
+.ts-blogs.item-center .entry-meta-top {
+	font-size: var(--ts-small-font-size);
+	letter-spacing: 2px;
+}
+.ts-blogs[class*="item-overlap"] .thumbnail-content figure:before {
+	display: none;
+}
+.ts-blogs.item-overlap .item:not(.video):not(.audio) .entry-content .entry-meta-top,
+.ts-blogs.item-overlap-2 .item:not(.video):not(.audio) .entry-content .date-time {
+	margin-bottom: auto;
+	padding-left: 10px;
+	padding-right: 10px;
+	background: #000000;
+	font-size: var(--ts-small-font-size);
+	width: fit-content;
+}
+.ts-blogs.item-overlap-3 .item:not(.video):not(.audio) .entry-content .entry-meta-top {
+	margin-bottom: auto;
+	font-size: var(--ts-small-font-size);
+	position: relative;
+	width: fit-content;
+	line-height: 22px;
+	margin-top: -5px;
+}
+.ts-blogs.item-overlap-3 .item:not(.video):not(.audio) .entry-content .entry-meta-top:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	border-width: 1px 0 0 0;
+	border-style: solid;
+	border-color: #ffffff;
+	height: 1px;
+}
+.ts-blogs:is(.item-overlap-2,.item-center) .item:not(.video):not(.audio) .entry-content .date-time {
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+	padding: 10px;
+	min-width: 58px;
+	font-family: var(--ts-font-2-family);
+	font-weight: var(--ts-font-2-weight);
+}
+.ts-blogs.item-center .item:not(.video):not(.audio) .entry-content .date-time {
+	position: absolute;
+	left: 20px;/* rtl */
+	top: 20px;
+	z-index: 4;
+	color: #ffffff;
+	background: #000000;
+}
+.ts-blogs.item-center .item:not(.video):not(.audio) .entry-content {
+	text-align: center;
+}
+.ts-blogs.item-center .item:not(.video):not(.audio) .entry-meta-top {
+	justify-content: center;
+	width: fit-content;
+	background: #ffffff;
+	color: #000000;
+	padding: 2px 20px;
+	margin: -34px auto 20px auto;
+	position: relative;
+	z-index: 3;
+	font-family: var(--ts-font-2-family);
+	font-weight: var(--ts-font-2-weight);
+}
+.ts-blogs.item-center .item:not(.video):not(.audio) .entry-meta-top a {
+	color: #000000;
+}
+.ts-blogs:is(.item-overlap-2,.item-center) .item:not(.video):not(.audio) .entry-content .date-time > span:first-child {
+	font-size: 18px;
+	line-height: 22px;
+}
+.ts-blogs:is(.item-overlap-2,.item-center) .item:not(.video):not(.audio) .entry-content .date-time > span:last-child {
+	font-size: 10px;
+	line-height: 14px;
+	text-transform: uppercase;
+}
+.ts-blogs[class*="item-overlap"] .item:not(.video):not(.audio) .entry-content .entry-title a {
+	background-image: linear-gradient(to right, #ffffff 0%, #ffffff 100%) !important;
+	background-repeat: no-repeat;
+	background-position: 0 calc(100% - 0.1em);
+	background-size: 0 1px;
+	transition: background-size .25s cubic-bezier(.785,.135,.15,.86) 0s;
+}
+.ts-blogs[class*="item-overlap"] .item:not(.video):not(.audio) .entry-content .entry-meta-top,
+.ts-blogs[class*="item-overlap"] .item:not(.video):not(.audio) .entry-content a,
+.ts-blogs[class*="item-overlap"] .item:not(.video):not(.audio) .entry-content a:hover,
+.item-overlap-2 .item:not(.video):not(.audio) .entry-content .date-time {
+	color: #ffffff !important;
+}
+.ts-blogs[class*="item-overlap"] .item:not(.video):not(.audio) .entry-content a:hover {
+	background-size: 100% 1px;
+}
+.item-overlap .item:not(.video):not(.audio) .thumbnail-content:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	top: 20%;
+	z-index: 2;
+	background-image: linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.5));
+}
+.ts-blogs-wrapper.style-masonry .items {
+	margin: 0 -15px -30px -15px;
+}
+.ts-blogs-wrapper.style-masonry .items .item {
+	padding: 0 15px;
+	margin-bottom: 30px;
+}
+.ts-shortcode .load-more-wrapper {
+	display: flex;
+	justify-content: center;
+	margin-top: 50px;
+	padding-top: 50px;
+	border-width: 1px 0 0 0;
+	border-style: solid;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	15. SHORTCODE INSTAGRAM
+---------------------------------------------------------------------------------------------------------------------*/
+.elementor-widget-ts-instagram .swiper-button-next, 
+.elementor-widget-ts-instagram .swiper-button-prev {
+	color: #ffffff;
+	opacity: 0.6 !important;
+}
+.elementor-widget-ts-instagram .swiper-button-next:hover, 
+.elementor-widget-ts-instagram .swiper-button-prev:hover {
+	opacity: 1 !important;
+	color: #ffffff;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	16. SHORTCODE CATEGORIES
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-product-category-wrapper.item-overlap .product-wrapper {
+	position: relative;
+}
+.product-wrapper .meta-wrapper span.count{
+	transition: 150ms ease 0s;
+}
+.item-overlap .product .product-wrapper:hover .meta-wrapper a,
+.item-overlap .product .product-wrapper:hover .meta-wrapper span.count {
+	color: #ffffff;
+}
+.item-overlap .product-category a.style-overlap,
+.item-link .product-category a.style-overlap {
+	position: absolute;
+	inset: 0;
+	content: "";
+	z-index: 2;
+	display: block;
+}
+.ts-product-category-wrapper.item-overlap .product-wrapper:before {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: rgba(0,0,0,0.5);
+	opacity: 0;
+	visibility: hidden;
+	transition: 300ms ease 0s;
+	z-index: 1;
+}
+.ts-product-category-wrapper.item-overlap .product-wrapper:hover:before {
+	visibility: visible;
+	opacity: 1;
+}
+.ts-product-category-wrapper.item-overlap .product-wrapper:hover .meta-wrapper:before{
+	-webkit-animation: ts-shake 2s linear infinite;
+	animation: ts-shake 2s linear infinite;
+}
+.ts-product-category-wrapper.item-overlap .product-wrapper > a img{
+	transition: 200ms ease;
+	transform: scale(1,1);
+}
+.ts-product-category-wrapper.item-overlap .product-wrapper:hover > a img {
+	transform: scale(1.1,1.1);
+}
+.ts-product-category-wrapper.item-link .product-wrapper {
+	border-width: 1px;
+	border-style: solid;
+}
+.ts-product-category-wrapper.item-link .product-wrapper > a:before,
+.ts-product-category-wrapper.item-link .product-wrapper > a:after {
+	display: none !important;
+}
+.ts-product-category-wrapper.item-link .product-wrapper:hover {
+	border-color: var(--ts-primary-color);
+}
+.ts-product-category-wrapper.item-vertical .meta-wrapper,
+.ts-product-category-wrapper.item-overlap .meta-wrapper {
+	flex-direction: column !important;
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2):not(.thumbnail-icon) .product-category .product-wrapper > a:hover img {
+	transform: scale(1.1,1.1);
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2):not(.thumbnail-icon) .product-category .product-wrapper > a:before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(0,0,0,0.5);
+	z-index: 2;
+	opacity: 0;
+	visibility: hidden;
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2).thumbnail-icon .product-wrapper > a img {
+	z-index: 1;
+	position: relative;
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2).thumbnail-icon .product-category .product-wrapper > a:before {
+	position: absolute;
+	left: 20px;
+	right: 20px;
+	bottom: 20px;
+	top: 20px;
+	content: "";
+	background: #ffffff;
+	z-index: 0;
+	transform: scale(0,0);
+	transition: 300ms ease;
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2).thumbnail-icon .product-category .product-wrapper > a:hover:before {
+	transform: scale(1,1);
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2):not(.thumbnail-icon) .product-category .product-wrapper > a:after {
+	content: '\e925';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+    color: #ffffff;
+    font-size: 24px;
+	z-index: 3;
+	opacity: 0;
+	visibility: hidden;
+}
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2):not(.thumbnail-icon) .product-category .product-wrapper > a:hover:before,
+.ts-product-category-wrapper:is(.item-vertical,.item-vertical-2):not(.thumbnail-icon) .product-category .product-wrapper > a:hover:after {
+	opacity: 1; 
+	visibility: visible;
+	transition: 200ms ease;
+}
+.item-overlap .product-category .meta-wrapper {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 0 50px 50px 50px;
+	z-index: 1;
+	text-align: start;
+	gap: 10px;
+}
+.item-overlap .product-category .meta-wrapper:before {
+	width: 48px;
+	height: 48px;
+	line-height: 48px;
+	text-align: center;
+	content: "\e925";
+	border-radius: 100%;
+	background: #ffffff;
+	color: #000000;
+	font-size: 18px;
+	order: 2;
+}
+.item-overlap.show-count .product-category .meta-wrapper:before {
+	grid-row: 1/3;
+	grid-column: 2/3;
+	margin: 7px 0;
+}
+.item-overlap .product-category .meta-wrapper .category-name {
+	order: 1;
+}
+.ts-product-category-wrapper.item-overlap .meta-wrapper a {
+	transition: none;
+}
+.woocommerce.item-vertical-2 .product-category .meta-wrapper {
+	gap: 0 5px;
+}
+#page .ts-product-category-wrapper.item-overlap .meta-wrapper {
+	text-align: start;
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-template-rows: 1fr auto;
+	justify-content: space-between;
+	gap: 0;
+}
+.ts-product-category-wrapper.item-overlap .meta-wrapper .count {
+	opacity: 0;
+	height: 0;
+	transition: 250ms ease 0s;
+	order: 3;
+}
+.ts-product-category-wrapper.item-overlap .product-wrapper:hover .meta-wrapper .count {
+	height: 20px;
+	opacity: 1;
+}
+.woocommerce.ts-product-category-wrapper.show-dots .products.swiper {
+	margin-bottom: 0 !important;
+}
+body .ts-product-category-wrapper .show-dots .swiper-horizontal > .swiper-pagination-bullets {
+	margin-top: 20px;
+}
+.ts-alignleft .woocommerce.ts-product-category-wrapper .meta-wrapper {
+	text-align: left;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+.ts-aligncenter .woocommerce.ts-product-category-wrapper .meta-wrapper {
+	justify-content: center;
+	text-align: center;
+}
+.ts-alignright .woocommerce.ts-product-category-wrapper .meta-wrapper {
+	text-align: right;
+	align-items: flex-end;
+	justify-content: flex-end;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	17. SHORTCODE IMAGE BOX
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-image-box-wrapper {
+	display: flex;
+	flex-direction: column;
+}
+.align-center .ts-image-box-wrapper {
+	align-items: center;
+}
+.align-left .ts-image-box-wrapper {
+	align-items: flex-start;
+}
+.align-right .ts-image-box-wrapper {
+	align-items: flex-end;
+}
+.rtl .align-left .ts-image-box-wrapper {
+	align-items: flex-end;
+}
+.rtl .align-right .ts-image-box-wrapper {
+	align-items: flex-start;
+}
+.ts-image-box-wrapper .button,
+.ts-image-box-wrapper .button-text {
+	display: inline-block;
+}
+.ts-image-box-wrapper .elementor-image-box-img {
+	overflow: hidden;
+}
+.ts-image-box-wrapper .elementor-image-box-img a{
+	display: block;
+	position: relative;
+}
+.ts-image-box-wrapper .elementor-image-box-img a:before {
+	width: 80px;
+	height: 80px;
+	line-height: 80px;
+	text-align: center;
+	content: "\e925";
+	font-size: 28px;
+	background: #ffffff;
+	color: #000000;
+	border-radius: 50%;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	z-index: 1;
+	opacity: 0;
+	visibility: hidden;
+	transition: 0.3s ease 0s;
+}
+.ts-image-box-wrapper .elementor-image-box-img a:hover:before {
+	visibility: visible;
+	opacity: 1;
+}
+.content-absolute .elementor-image-box-content {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	content: "";
+	z-index: 1;
+}
+.ts-image-box-wrapper .elementor-image-box-description {
+	font-size: var(--ts-font-2-size);
+	letter-spacing: var(--ts-font-2-letter-spacing);
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	18. SHORTCODE IMAGE COMPARE
+---------------------------------------------------------------------------------------------------------------------*/
+body .sic-main .sic-label {
+	font-family: var(--ts-font-2-family);
+	font-weight: var(--ts-font-2-weight);
+	background-color: var(--ts-main-bg);
+	color: var(--ts-heading-color);
+	box-shadow: 0 5px 5px rgba(162,162,162,0.33);
+	font-size: var(--ts-font-2-size);
+	line-height: 30px;
+	padding: 0 20px;
+	border-radius: 0;
+	bottom: 10px;
+}
+body .sic-main .sic-label-one {
+	left: 10px;/* rtl */
+}
+body .sic-main .sic-label-two {
+	right: 10px;/* rtl */
+}
+body .sic-main.sic-horizontal .sic-handle {
+	width: 4px;
+	margin-left: -2px;
+	z-index: 5;
+	right: 0;/* rtl */
+}
+body .sic-main .sic-circle {
+	background: var(--ts-main-bg);
+	border: 0;
+}
+body .sic-main .sic-circle,
+body .sic-main .sic-arrows {
+	width: 40px;
+	height: 40px;
+	filter: none;
+}
+body .sic-main .sic-line:before {
+	background: var(--ts-main-bg);
+	box-shadow: none;
+}
+body .sic-main .sic-arrow {
+	width: 18px;
+	height: 40px;
+	top: 0;
+	align-items: center;
+	display: flex;
+}
+body .sic-main .sic-arrow-1 {
+	left: 0;/* rtl */
+	justify-content: flex-end;
+}
+body .sic-main .sic-arrow-2 {
+	right: 0;/* rtl */
+	justify-content: flex-start;
+}
+body .sic-main .sic-arrow svg {
+	display: none;
+}
+body .sic-main .sic-arrow-1:before {
+	width: 0;
+	height: 0;
+	border-top: 4px solid transparent;
+	border-right: 6px solid var(--ts-heading-color);/* rtl */
+	border-bottom: 4px solid transparent;
+	content: "";
+	display: inline-block;
+}
+body .sic-main .sic-arrow-2:before {
+	width: 0;
+	height: 0;
+	border-top: 4px solid transparent;
+	border-left: 6px solid var(--ts-heading-color);/* rtl */
+	border-bottom: 4px solid transparent;
+	content: "";
+	display: inline-block;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	19. SHORTCODE GROUPED PRODUCT
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-shortcode.ts-grouped-product-wrapper form .items {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.ts-grouped-product-wrapper .item {
+	display: flex;
+	gap: 20px;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+}
+.ts-grouped-product-wrapper .item .product-thumbnail {
+	min-width: 90px;
+	width: 90px;
+}
+.ts-grouped-product-wrapper .item .product-price {
+	text-align: end;
+}
+.ts-shortcode.ts-grouped-product-wrapper .product-title {
+	line-height: 20px;
+}
+.ts-grouped-product-wrapper .product-title a:hover{
+	text-decoration: none;
+}
+.ts-grouped-product-wrapper .product-price {
+	margin-left: auto;
+	font-size: var(--ts-product-price-size);
+    line-height: var(--ts-product-price-line-height);
+	font-family: var(--ts-font-2-family);
+    font-weight: var(--ts-font-2-weight);
+}
+.ts-grouped-product-wrapper .grouped_form button.button {
+	width: 100%;
+}
+
+/*-------------------------------------------------------------------------------------------------------------------
+	20. SHORTCODE FILTERED PRODUCT
+---------------------------------------------------------------------------------------------------------------------*/
+.ts-filtered-product-wrapper .filter-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 15px;
+	justify-content: center;
+}
+.filter-wrapper .dropdown-container {
+	position: relative;
+	cursor: pointer;
+}
+.ts-filtered-product-wrapper .filter-wrapper {
+	font-family: var(--ts-heading-font-family);
+	font-weight: var(--ts-heading-font-weight);
+	letter-spacing: var(--ts-heading-letter-spacing);
+	color: var(--ts-gray-color);
+}
+.ts-filtered-product-wrapper .filter-wrapper > div {
+	color: var(--ts-heading-color);
+	display: flex;
+	gap: 0 10px;
+	align-items: flex-end;
+}
+.ts-filtered-product-wrapper .filter-wrapper > * {
+	padding: 0 0 10px 0;
+}
+.ts-filtered-product-wrapper .filter-wrapper > div:after {
+	content: "\e92d";
+	font-size: 60%;
+	transition: 150ms ease 0s;
+	display: inline-block;
+	line-height: 1em;
+	position: relative;
+	bottom: 4px;
+}
+.ts-filtered-product-wrapper .filter-wrapper > div:hover:after{
+	transform: rotate(180deg);
+}
+.ts-filtered-product-wrapper .filter-wrapper .dropdown {
+	position: absolute;
+	top: 100%;
+	left: -30px;/* rtl */
+	padding: 20px 30px;
+    width: 100%;
+	min-width: 230px;
+	max-height: 400px;
+	overflow: auto;
+	z-index: 9;
+	display: none;
+	color: var(--ts-gray-color);
+	font-size: var(--ts-h6-font-size);
+	line-height: var(--ts-h6-line-height);
+	background: var(--ts-dropdown-bg);
+	box-shadow: 0 5px 10px rgba(162,162,162,0.33);
+}
+.filter-wrapper .dropdown li {
+	list-style: none;
+	padding: 8px 0;
+	transition: 150ms ease 0s;
+	line-height: 1em;
+	position: relative;
+	z-index: 1;
+}
+.ts-filtered-product-wrapper .filter-wrapper .dropdown li.selected,
+.ts-filtered-product-wrapper .filter-wrapper .dropdown li:hover {
+	color: var(--ts-primary-color) !important;
+}
+.filter-wrapper .dropdown-container:hover .dropdown {
+	-webkit-animation-duration: 300ms;
+	-moz-animation-duration: 300ms;
+	animation-duration: 300ms;
+	animation-delay: 100ms;
+	-webkit-animation-delay: 100ms;
+	-moz-animation-delay: 100ms;
+	-webkit-animation-fill-mode: both;
+	-moz-animation-fill-mode: both;
+	animation-fill-mode: both;
+	-webkit-animation-name: animation_menu;
+	-moz-animation-name: animation_menu;
+	animation-name: animation_menu;
+	-webkit-transform-origin: 0 0 0;
+    -moz-transform-origin: 0 0 0;
+    -ms-transform-origin: 0 0 0;
+	display: block;
+}

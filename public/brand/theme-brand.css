@@ -1,0 +1,16 @@
+:root {
+  --sim-black: #101010;
+  --sim-white: #fff;
+  --sim-gold: #aa8c06;
+  --sim-gold-wash: color-mix(in srgb, var(--sim-gold) 8%, var(--sim-white));
+  --sim-gold-tint: color-mix(in srgb, var(--sim-gold) 21%, var(--sim-white));
+  --sim-gold-rule: color-mix(in srgb, var(--sim-gold) 33%, var(--sim-white));
+  --sim-line: #e5e5e5;
+  --sim-gold-ink: #6b5804;
+  --sim-muted: #555;
+  --sim-body-size: 1rem;
+  --sim-nav-size: .875rem;
+  --sim-button-radius: .75rem;
+  --sim-whatsapp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16 3 21l5-1a9 9 0 1 0-4-4Z'/%3E%3Cpath d='M9 8c-2 2 3 7 5 6l1-1-2-1-1 1-2-2 1-1-1-2Z'/%3E%3C/svg%3E");
+  --sim-section-title-size: clamp(2.0625rem, 4vw, 3.875rem);
+}

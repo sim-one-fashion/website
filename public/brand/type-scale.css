@@ -1,0 +1,81 @@
+/* Shared by the standalone storefront and the app pages. */
+:root {
+  --ts-font-size: 16px;
+  --ts-line-height: 24px;
+  --sim-page-title: clamp(2rem, 4vw, 3rem);
+  --sim-section-title: clamp(1.5rem, 2.75vw, 2rem);
+  --sim-card-title: clamp(1.0625rem, 1.65vw, 1.25rem);
+  --sim-action-size: .875rem;
+  --sim-action-weight: 600;
+}
+
+body.home.elementor-kit-13 { font-size: 1rem; line-height: 1.5; }
+
+body .studio-main h1,
+body.home .elementor.elementor-22130 .sim-hero-copy [data-home-heading] {
+  font-size: var(--sim-page-title);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+body .studio-main h2,
+body.home main h2,
+body.home .sim-home-blog .sim-home-blog-heading h2,
+body.home .elementor.elementor-22130 .sim-category-gallery .sim-category-title {
+  font-size: var(--sim-section-title);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+
+body .studio-main :is(.grid, .sim-programme-card, .about-service) h3,
+body.home main :is(.sim-home-products, .sim-home-blog-stories) h3,
+body.home .sim-home-blog-stories article:only-child h3 {
+  font-size: var(--sim-card-title);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+/* Form headings and contact cards sit below the regular section hierarchy. */
+body .studio-main .contact-enquiry h2 { font-size: 1.5rem; }
+body .studio-main .sim-contact-methods h2 { font-size: var(--sim-card-title); }
+
+body.home .elementor.elementor-22130 .sim-hero-copy [data-home-description] {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+
+body .studio-main small:not(.store-buy small) {
+  font-size: .75rem;
+  letter-spacing: .085em;
+}
+
+body .studio-main :is(.btn, .filters button, .contact-form-actions button, .measurement-form button[type="submit"]),
+body :is(.store-buy, .store-cart) :is(button, a.store-send),
+body.home .elementor.elementor-22130 .sim-hero-actions .elementor-button,
+body.home .elementor.elementor-22130 .sim-hero-actions .elementor-button-text {
+  font-size: var(--sim-action-size);
+  font-weight: var(--sim-action-weight);
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+body footer.sim-footer .sim-footer-bottom small {
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --sim-page-title: 2rem;
+    --sim-section-title: 1.5rem;
+    --sim-card-title: 1.0625rem;
+  }
+}

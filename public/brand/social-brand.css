@@ -1,0 +1,21 @@
+.sim-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+.sim-social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: var(--sim-button-radius);
+}
+.sim-social-links img { width: 20px; height: 20px; }
+footer .sim-social-links img { filter: invert(1); }
+.sim-social-links a:hover { color: var(--sim-gold-ink); }
+.sim-social-links a:focus-visible { outline: 2px solid var(--sim-gold); outline-offset: 3px; }

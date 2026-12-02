@@ -1,0 +1,28 @@
+.sim-one-logo {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 4.375rem;
+  aspect-ratio: 895 / 907;
+  overflow: hidden;
+  vertical-align: middle;
+  background: #fff;
+}
+
+.sim-one-logo img {
+  position: absolute;
+  inset: -29.55% auto auto -36.54%;
+  display: block;
+  width: 171.62%;
+  max-width: none;
+  height: auto;
+}
+
+footer .sim-one-logo {
+  width: 5.5rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+  header .sim-one-logo { width: 3.625rem; }
+}

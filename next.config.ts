@@ -1,13 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.html$/,
+      resourceQuery: /raw/,
+      type: "asset/source",
+    });
+    return config;
   },
 };
 
