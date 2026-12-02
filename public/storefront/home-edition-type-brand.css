@@ -154,3 +154,29 @@ body.home {
     inset: 0;
   }
 }
+
+.home .elementor.elementor-22130 .sim-hero-actions > .sim-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .7rem 1.25rem;
+  color: var(--sim-black);
+  background: var(--sim-white);
+  border: 1px solid var(--sim-black);
+  border-radius: var(--sim-button-radius);
+  text-align: center;
+  text-decoration: none;
+}
+.home .elementor.elementor-22130 .sim-hero-actions > .sim-hero-cta-primary {
+  color: var(--sim-white);
+  background: var(--sim-black);
+}
+.home .elementor.elementor-22130 .sim-hero-actions > .sim-hero-cta:hover {
+  color: var(--sim-black);
+  background: var(--sim-gold-tint);
+}
+.home .sim-hero-actions > .sim-hero-cta:focus-visible {
+  outline: 2px solid var(--sim-gold-ink);
+  outline-offset: 3px;
+}
