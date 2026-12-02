@@ -71,7 +71,7 @@ body.home {
   .home .sim-home-products article img { border-radius: 7px; }
 }
 
-.home :is(.sim-home-blog, .sim-reviews, .sim-shipping-info, .sim-home-testimonial, .sim-store-items) {
+.home :is(.sim-home-blog, .sim-shipping-info, .sim-home-testimonial, .sim-store-items) {
   max-width: 68rem;
 }
 
