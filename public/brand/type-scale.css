@@ -79,3 +79,14 @@ body footer.sim-footer .sim-footer-bottom small {
     --sim-card-title: 1.0625rem;
   }
 }
+
+@media (min-width: 761px) {
+  body.home .elementor.elementor-22130 .sim-hero-copy [data-home-heading] {
+    font-size: clamp(2.25rem, 4.2vw, 4rem);
+  }
+
+  body.home .elementor.elementor-22130 .sim-hero-copy [data-home-description] {
+    font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+    max-inline-size: 40ch;
+  }
+}

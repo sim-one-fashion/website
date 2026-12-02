@@ -13,16 +13,17 @@
   border-radius: var(--sim-button-radius);
   background: transparent;
   color: #000;
-  font: 750 14px/1 var(--sim-font);
+  font: 400 16px/1 var(--sim-font);
   white-space: nowrap;
 }
 .sim-store-header a.sim-header-whatsapp:hover { color: #000; text-decoration: underline; }
 .sim-header-whatsapp:focus-visible { outline: 2px solid var(--sim-gold-ink); outline-offset: 2px; }
 .sim-header-whatsapp-icon {
-  width: 19px;
-  height: 19px;
+  width: 21px;
+  height: 21px;
+  flex: none;
   background: currentColor;
-  mask: var(--sim-whatsapp-icon) center / contain no-repeat;
+  mask: url("/brand/whatsapp.svg") center / contain no-repeat;
 }
 
 @media (max-width: 490px) {

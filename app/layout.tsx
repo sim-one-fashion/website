@@ -19,11 +19,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/fonts/sim-one-type.css" />
         <link rel="stylesheet" href="/brand/logo.css" />
         <link rel="stylesheet" href="/brand/header-brand.css?v=tablet1" />
-        <link rel="stylesheet" href="/brand/mobile-nav-clear.css" />
+        <link rel="stylesheet" href="/brand/mobile-nav-clear.css?v=whatsapp1" />
         <link rel="stylesheet" href="/brand/social-brand.css" />
         <link rel="stylesheet" href="/brand/footer-white.css" />
         <link rel="stylesheet" href="/store/store-brand.css" />
-        <link rel="stylesheet" href="/brand/type-scale.css" />
+        <link rel="stylesheet" href="/brand/type-scale.css?v=hero1" />
       </head>
       <body>{children}</body>
     </html>
