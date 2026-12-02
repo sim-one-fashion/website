@@ -130,3 +130,27 @@ body.home {
   .home .sim-home-products article { transition: transform 200ms ease; }
   .home .sim-home-products article:hover { transform: translateY(-3px); }
 }
+
+@media (761px <= width < 1024px) {
+  .home .elementor.elementor-22130 .elementor-element-f670550 {
+    display: grid;
+    align-items: stretch;
+  }
+
+  .home .elementor-element-f670550 > .e-con-inner,
+  .home .elementor-element-f670550 .elementor-widget-image-carousel {
+    display: grid;
+    min-width: 0;
+    align-items: stretch;
+  }
+
+  .home .sim-store-hero-images {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home .sim-store-hero-images img:not([hidden]) {
+    position: absolute;
+    inset: 0;
+  }
+}

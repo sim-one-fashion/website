@@ -361,3 +361,14 @@ img.sim-review-avatar { width: 32px; height: 32px; flex: 0 0 32px; border-radius
   color: var(--sim-black);
   text-wrap: balance;
 }
+
+@media (640px <= width < 960px) {
+  .home .sim-reviews .sim-reviews-track {
+    --review-columns: 2;
+    grid-auto-columns: calc((100% - var(--review-gap)) / 2);
+  }
+
+  .home .sim-reviews .tailor-first { display: none; }
+  .home .sim-reviews .sim-review-card { padding: .75rem; }
+  .home .sim-reviews .sim-review-card blockquote p { text-align: start; }
+}

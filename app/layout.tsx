@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href="/fonts/sim-one-type.css" />
         <link rel="stylesheet" href="/brand/logo.css" />
-        <link rel="stylesheet" href="/brand/header-brand.css" />
+        <link rel="stylesheet" href="/brand/header-brand.css?v=tablet1" />
         <link rel="stylesheet" href="/brand/mobile-nav-clear.css" />
         <link rel="stylesheet" href="/brand/social-brand.css" />
         <link rel="stylesheet" href="/brand/footer-white.css" />

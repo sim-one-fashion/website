@@ -43,7 +43,9 @@ if (reviews) {
   let excerpts = prepareExcerpts();
 
   function updateProgress() {
-    controls.querySelector('.mobile-review-count').textContent = `Review ${current + 1} of ${cards.length}`;
+    controls.querySelector('.mobile-review-count').textContent = visibleCards === 1
+      ? `Review ${current + 1} of ${cards.length}`
+      : `Reviews ${current + 1}–${current + visibleCards} of ${cards.length}`;
     progress.style.width = `${100 * (current + visibleCards) / cards.length}%`;
   }
 

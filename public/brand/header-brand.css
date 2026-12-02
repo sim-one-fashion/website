@@ -115,3 +115,17 @@
 .sim-page-loading[hidden] { display: none; }
 html[data-page-loading] body > :is(main, footer) { visibility: hidden; }
 html[data-page-loading] body { cursor: progress; }
+
+@media (761px <= width < 1024px) {
+  .sim-store-header .sim-store-nav { gap: 10px; min-height: 44px; }
+  .sim-store-header .sim-store-nav > details { flex: none; margin-right: 0; }
+  .sim-store-header .sim-store-nav summary { padding-right: 10px; }
+  .sim-store-header .sim-store-nav > ul {
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 1.25vw, 14px);
+    white-space: nowrap;
+    overflow-x: auto;
+    padding: 3px;
+  }
+}
