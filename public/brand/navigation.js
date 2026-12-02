@@ -23,17 +23,15 @@
   function clearLoading() {
     clearTimeout(delay);
     clearTimeout(recovery);
-    delete document.documentElement.dataset.pageLoading;
     fragment.hidden = true;
     fragment.textContent = '';
   }
   function showLoading() {
     clearLoading();
     delay = setTimeout(() => {
-      document.documentElement.dataset.pageLoading = '';
       fragment.hidden = false;
       fragment.textContent = 'Loading page…';
-    }, 90);
+    }, 220);
     recovery = setTimeout(clearLoading, 12000);
   }
 

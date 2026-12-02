@@ -7,7 +7,7 @@ export default function StoreTools() {
     if (document.getElementById('sim-one-store-script')) return;
 
     const navigation = document.createElement('script');
-    navigation.src = '/brand/navigation.js?v=navigation48';
+    navigation.src = '/brand/navigation.js?v=navigation49';
     document.head.appendChild(navigation);
 
     const store = document.createElement('script');

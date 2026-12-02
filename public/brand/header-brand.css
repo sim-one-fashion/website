@@ -106,15 +106,31 @@
 .sim-page-loading {
   position: fixed;
   z-index: 20;
-  inset: 50% 16px auto;
-  width: fit-content;
-  margin: 0 auto;
-  color: var(--sim-gold-ink);
-  font: 500 15px/1.4 var(--sim-font);
+  inset: 0 0 auto;
+  height: 3px;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--sim-gold-tint);
+  color: transparent;
+  font-size: 0;
 }
 .sim-page-loading[hidden] { display: none; }
-html[data-page-loading] body > :is(main, footer) { visibility: hidden; }
-html[data-page-loading] body { cursor: progress; }
+.sim-page-loading::after {
+  content: "";
+  display: block;
+  width: 32%;
+  height: 100%;
+  background: var(--sim-gold);
+  animation: sim-loading-sweep 1.2s ease-in-out infinite alternate;
+}
+@keyframes sim-loading-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(212.5%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-page-loading::after { animation: none; width: 100%; }
+}
 
 @media (761px <= width < 1024px) {
   .sim-store-header .sim-store-nav { gap: 10px; min-height: 44px; }
