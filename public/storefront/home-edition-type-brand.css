@@ -124,7 +124,7 @@ body.home {
 }
 
 .home .sim-store-hero-images { position: relative; isolation: isolate; }
-.home .sim-store-hero-images img { position: absolute; inset: 0; }
+.home .sim-store-hero-images img.is-entering { position: absolute; inset: 0; }
 .home .sim-reviews { background: var(--paper); }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .home .sim-home-products article { transition: transform 200ms ease; }

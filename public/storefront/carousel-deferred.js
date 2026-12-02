@@ -18,10 +18,12 @@ if (photos.length > 1) {
       if (reducedMotion.matches || document.hidden || gallery.matches(':hover')) return;
       photo.hidden = false;
       photo.style.zIndex = '1';
+      photo.classList.add('is-entering');
       if (photo.animate) {
         await photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 550, easing: 'ease-in-out' }).finished;
       }
       photos[current].hidden = true;
+      photo.classList.remove('is-entering');
       photo.style.removeProperty('z-index');
       current = next;
     } catch {
