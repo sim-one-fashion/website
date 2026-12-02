@@ -13,7 +13,7 @@
   border-radius: var(--sim-button-radius);
   background: transparent;
   color: #000;
-  font: 400 16px/1 var(--sim-font);
+  font: 400 14px/1 var(--sim-font);
   white-space: nowrap;
 }
 .sim-store-header a.sim-header-whatsapp:hover { color: #000; text-decoration: underline; }
