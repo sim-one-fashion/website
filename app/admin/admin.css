@@ -70,6 +70,24 @@ body:has(.admin-workspace) { background: var(--sim-white); }
 }
 .admin-login > h1 { margin-bottom: .75rem; }
 .admin-workspace .admin-login form { margin-bottom: 0; background: var(--sim-white); border-radius: var(--sim-button-radius); }
+.admin-password { margin: 12px 0; }
+.admin-workspace .admin-password label { margin: 0 0 5px; }
+.admin-password-field { position: relative; display: block; }
+.admin-workspace .admin-password-field input { min-height: 44px; padding-inline-end: 3rem; }
+.admin-password-field input::-ms-reveal { display: none; }
+.admin-workspace .admin-password-toggle {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  color: var(--sim-black);
+  background: transparent;
+}
+.admin-workspace .admin-password-toggle:hover { color: var(--sim-gold-ink); }
 .admin-login-help { margin-top: 1rem; }
 .admin-login-help summary { cursor: pointer; font-weight: var(--sim-section-heading-weight); }
 .admin-workspace .admin-editor, .admin-workspace .admin-post-editor, .admin-workspace .admin-record, .admin-workspace .admin-post-row { margin: 0; border-radius: var(--sim-button-radius); }

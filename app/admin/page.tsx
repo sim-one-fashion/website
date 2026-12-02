@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createClient } from '@supabase/supabase-js';
+import { Eye, EyeOff } from 'lucide-react';
 import AdminImagePreview from '@/components/AdminImagePreview';
 import BrandLogo from '@/components/BrandLogo';
 import JournalAdmin from '@/components/JournalAdmin';
@@ -75,6 +76,23 @@ function Field({ name, label, value, type = 'text', required = false }: {
 }) {
   return <label>{label}<input name={name} type={type} defaultValue={value ?? ''} required={required}
     min={type === 'number' ? 0 : undefined} step={type === 'number' ? '.01' : undefined} /></label>;
+}
+
+function PasswordField({ recovery }: { recovery: boolean }) {
+  const [visible, setVisible] = useState(false);
+  const Icon = visible ? EyeOff : Eye;
+
+  return <div className="admin-password">
+    <label htmlFor="admin-password">{recovery ? 'New password' : 'Password'}</label>
+    <span className="admin-password-field">
+      <input id="admin-password" name="password" type={visible ? 'text' : 'password'}
+        autoComplete={recovery ? 'new-password' : 'current-password'} required />
+      <button type="button" className="admin-password-toggle" aria-label={visible ? 'Hide password' : 'Show password'}
+        aria-controls="admin-password" onClick={() => setVisible(value => !value)}>
+        <Icon size={20} aria-hidden="true" />
+      </button>
+    </span>
+  </div>;
 }
 
 function Area({ name, label, value }: { name: string; label: string; value?: string }) {
@@ -327,7 +345,7 @@ export default function Admin() {
           {status}
           <form onSubmit={auth} method="post">
             {!recovery && <Field name="email" label="Staff email" type="email" required />}
-            <Field name="password" label={recovery ? 'New password' : 'Password'} type="password" required />
+            <PasswordField key={recovery ? 'recovery' : 'sign-in'} recovery={recovery} />
             <button disabled={busy}>{recovery ? 'Save password' : 'Sign in'}</button>
             {!recovery && <details className="admin-login-help">
               <summary>Need help signing in?</summary>
