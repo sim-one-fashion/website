@@ -10,8 +10,20 @@ const sleeve = ['sleeve', 'Sleeve length', 'Measure from your shoulder point to 
 
 const garments = [
   { id: 'kaftan', label: 'Kaftan', fields: [
-    ['length', 'Kaftan length', 'Measure from your shoulder to where you want the kaftan to end.'],
-    shoulder, chest, neck, belly, sleeve,
+    ['short-top', 'Short top length', 'Measure from your shoulder to the desired short hem.'],
+    ['three-quarter-top', 'Three-quarter top length', 'Measure from your shoulder to the desired three-quarter hem.'],
+    ['long-top', 'Long top length', 'Measure from your shoulder to the desired long hem.'],
+    chest, belly, neck, shoulder,
+    ['short-sleeve', 'Short sleeve length', 'Measure from your shoulder point to the desired end of the short sleeve.'],
+    ['three-quarter-sleeve', 'Three-quarter sleeve length', 'Measure from your shoulder point to the desired end of the three-quarter sleeve.'],
+    ['long-sleeve', 'Long sleeve length', 'Measure from your shoulder point to the desired end of the long sleeve.'],
+    ['band', 'Band', 'Enter the band measurement if you have it, or confirm it with the studio.'],
+    ['short-sleeve-base', 'Short sleeve base', 'Measure around your arm where the short sleeve will end.'],
+    ['three-quarter-sleeve-base', 'Three-quarter sleeve base', 'Measure around your arm where the three-quarter sleeve will end.'],
+    ['long-sleeve-base', 'Long sleeve base', 'Measure around your arm where the long sleeve will end.'],
+    ['upper-arm', 'Upper arm', 'Measure around the widest part of your upper arm.'],
+    ['lower-arm', 'Lower arm', 'Measure around the widest part of your forearm.'],
+    ['hip', 'Hip', 'Measure around the widest part of your hips and seat.'],
   ] },
   { id: 'agbada', label: 'Agbada', fields: [
     ['length', 'Agbada length', 'Measure from your shoulder to the desired hem.'],
