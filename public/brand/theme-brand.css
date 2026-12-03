@@ -2,7 +2,7 @@
   --sim-black: #101010;
   --sim-white: #fff;
   --sim-gold: #aa8c06;
-  --sim-gold-wash: color-mix(in srgb, var(--sim-gold) 8%, var(--sim-white));
+  --sim-gold-wash: var(--sim-white);
   --sim-gold-tint: color-mix(in srgb, var(--sim-gold) 21%, var(--sim-white));
   --sim-gold-rule: color-mix(in srgb, var(--sim-gold) 33%, var(--sim-white));
   --sim-line: #e5e5e5;

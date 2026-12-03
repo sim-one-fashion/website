@@ -31,7 +31,7 @@ body.home {
   background: var(--ink);
 }
 .home .elementor.elementor-22130 .elementor-element-f670550 {
-  background: var(--sim-gold-tint) !important;
+  background: var(--sim-white) !important;
   padding: clamp(8px, 1.2vw, 18px);
 }
 .home .sim-store-hero-images { border-radius: 14px; }
@@ -162,15 +162,11 @@ body.home {
   min-height: 48px;
   padding: .7rem 1.25rem;
   color: var(--sim-black);
-  background: var(--sim-white);
-  border: 1px solid var(--sim-black);
+  background: var(--sim-gold);
+  border: 1px solid var(--sim-gold);
   border-radius: var(--sim-button-radius);
   text-align: center;
   text-decoration: none;
-}
-.home .elementor.elementor-22130 .sim-hero-actions > .sim-hero-cta-primary {
-  color: var(--sim-white);
-  background: var(--sim-black);
 }
 .home .elementor.elementor-22130 .sim-hero-actions > .sim-hero-cta:hover {
   color: var(--sim-black);
@@ -179,4 +175,32 @@ body.home {
 .home .sim-hero-actions > .sim-hero-cta:focus-visible {
   outline: 2px solid var(--sim-gold-ink);
   outline-offset: 3px;
+}
+
+.home .sim-hero-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block-start: .875rem;
+}
+.home .sim-hero-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border: 1px solid var(--sim-gold);
+  border-radius: 999px;
+  background: var(--sim-gold);
+  color: var(--sim-black);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.home .sim-hero-categories a:hover { background: var(--sim-gold-tint); }
+.home .sim-hero-categories a:focus-visible {
+  outline: 2px solid var(--sim-gold-ink);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .home .sim-hero-categories { justify-content: center; }
 }

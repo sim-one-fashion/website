@@ -62,7 +62,7 @@ export function AcademyPage({ programmes, contact, heading, description }: { pro
         <div>
           <h3>{programme.title}</h3>
           <p>{programme.description}</p>
-          <a className="btn" href={contact('Hello SIM One Fashion, I’d like the application form and next intake details for ' + programme.title + '.')}>Ask how to apply</a>
+          <a className="btn" href={contact("Hello, SIM One Fashion. I'd like to enroll for your apprenticeship programme.")}>Ask how to apply</a>
         </div>
         <ul className="sim-programme-facts">
           {String(programme.registration_details ?? '').split('\n').map(line => line.trim()).filter(Boolean)
