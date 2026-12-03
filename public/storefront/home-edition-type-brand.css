@@ -190,17 +190,17 @@ body.home {
 .home .sim-hero-categories a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: .45rem .9rem;
-  border: 1px solid var(--sim-gold);
+  min-height: 34px;
+  padding: .3rem .72rem;
+  border: 1px solid var(--sim-gold-rule);
   border-radius: 999px;
-  background: var(--sim-gold);
+  background: var(--sim-gold-tint);
   color: var(--sim-black);
-  font-size: .875rem;
-  font-weight: 600;
+  font-size: .8125rem;
+  font-weight: 500;
   text-decoration: none;
 }
-.home .sim-hero-categories a:hover { background: var(--sim-gold-tint); }
+.home .sim-hero-categories a:hover { background: var(--sim-gold-rule); }
 .home .sim-hero-categories a:focus-visible {
   outline: 2px solid var(--sim-gold-ink);
   outline-offset: 3px;
