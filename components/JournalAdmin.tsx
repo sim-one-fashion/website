@@ -102,12 +102,53 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
   const storedTime = entry.publish_at
     ? new Date(Date.parse(entry.publish_at) + 3_600_000).toISOString().slice(0, 16) : '';
 
+  const undo = useRef<string[]>([]);
+  const redo = useRef<string[]>([]);
+  function change(next: string) {
+    if (next === body) return;
+    undo.current = [...undo.current.slice(-99), body];
+    redo.current = [];
+    setBody(next);
+  }
+  function history(back: boolean) {
+    const from = back ? undo.current : redo.current;
+    const to = back ? redo.current : undo.current;
+    const next = from.pop();
+    if (next !== undefined) { to.push(body); setBody(next); }
+  }
+
+  async function insertPhoto(file?: File) {
+    const field = editor.current;
+    if (!file || !field || locked.current) return;
+    if (!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      setMessage('Choose a JPEG, PNG, WebP or AVIF image under 5 MB.');
+      return;
+    }
+    const start = field.selectionStart, end = field.selectionEnd;
+    const description = window.prompt('Describe the photo for readers', '');
+    if (description === null) return;
+    const alt = description.replace(/[\[\]\\\r\n]/g, ' ');
+    locked.current = true;
+    setBusy(true);
+    setMessage('');
+    try {
+      const bucket = db.storage.from('public-media');
+      const path = crypto.randomUUID() + '.' + (file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1]);
+      const { error } = await bucket.upload(path, file, { contentType: file.type });
+      if (error) throw error;
+      const url = bucket.getPublicUrl(path).data.publicUrl;
+      change(body.slice(0,start) + '\n\n![' + alt + '](' + url + ')\n\n' + body.slice(end));
+    } catch {
+      setMessage('The photo could not be uploaded. Your article text is still here.');
+    } finally { locked.current = false; setBusy(false); }
+  }
+
   function format(before: string, after: string, placeholder: string) {
     const field = editor.current;
     if (!field) return;
     const { selectionStart, selectionEnd } = field;
     const selected = body.slice(selectionStart, selectionEnd) || placeholder;
-    setBody(body.slice(0, selectionStart) + before + selected + after + body.slice(selectionEnd));
+    change(body.slice(0, selectionStart) + before + selected + after + body.slice(selectionEnd));
     requestAnimationFrame(() => {
       field.focus();
       field.setSelectionRange(selectionStart + before.length, selectionStart + before.length + selected.length);
@@ -183,7 +224,7 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
     <fieldset disabled={busy}>
       <label>Article title<input name="title" defaultValue={entry.title} required /></label>
       <label>Summary<textarea name="excerpt" defaultValue={entry.excerpt} /></label>
-      <label>Category<select name="category" defaultValue={entry.category_id || ''}>
+      <label>Blog category<select name="category" defaultValue={entry.category_id || ''}>
         <option value="">Uncategorised</option>
         {categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
       </select></label>
@@ -192,11 +233,32 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
         <button type="button" disabled={preview} onClick={() => format('_', '_', 'italic text')}>Italic</button>
         <button type="button" disabled={preview} onClick={() => format('\n\n## ', '\n\n', 'Heading')}>Heading</button>
         <button type="button" disabled={preview} onClick={() => format('\n\n- ', '\n\n', 'List item')}>List item</button>
-        <button type="button" disabled={preview} onClick={() => format('[', '](https://example.com)', 'Link text')}>Link</button>
+        <button type="button" disabled={preview} onClick={() => {
+          const url = window.prompt('Paste the link address (https://…)')?.trim();
+          if (!url) return;
+          try {
+            const link = new URL(url);
+            if (!['http:', 'https:'].includes(link.protocol)) throw new Error();
+            format('[', '](<' + link.href + '>)', 'Link text');
+          } catch { setMessage('Enter a full http or https link.'); }
+        }}>Link</button>
+        <button type="button" disabled={preview} onClick={() => format('\n\n### ', '\n\n', 'Subheading')}>Subheading</button>
+        <button type="button" disabled={preview || !undo.current.length} onClick={() => history(true)}>Undo</button>
+        <button type="button" disabled={preview || !redo.current.length} onClick={() => history(false)}>Redo</button>
         <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? 'Edit text' : 'Preview article'}</button>
       </div>
-      {preview ? <div aria-label="Article preview"><Markdown>{body || 'Your article is empty.'}</Markdown></div>
-        : <label>Article body<textarea ref={editor} value={body} onChange={event => setBody(event.target.value)} rows={12} /></label>}
+      {!preview && <label>Insert a public photo at the cursor<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={event => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        void insertPhoto(file);
+      }} /></label>}
+      {preview ? <div className="sim-article-copy" aria-label="Article preview"><Markdown>{body || 'Your article is empty.'}</Markdown></div>
+        : <label>Article body<textarea ref={editor} value={body} onChange={event => change(event.target.value)} onKeyDown={event => {
+          if ((event.ctrlKey || event.metaKey) && ['z','y'].includes(event.key.toLowerCase())) {
+            event.preventDefault();
+            history(event.key.toLowerCase() === 'z' && !event.shiftKey);
+          }
+        }} rows={12} /></label>}
       {entry.cover_image_path && <AdminImagePreview db={db} path={entry.cover_image_path} alt="Current blog cover" />}
       <label>{entry.cover_image_path ? 'Replace cover image' : 'Cover image'}<input type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/avif" /></label>
       {entry.cover_image_path && <label>Remove current cover<input type="checkbox" name="remove_cover" /></label>}

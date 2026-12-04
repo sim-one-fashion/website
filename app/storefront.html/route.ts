@@ -1,6 +1,6 @@
 export function GET(request: Request) {
   const url = new URL(request.url);
-  url.pathname = '/storefront';
+  url.pathname = '/';
   return Response.redirect(url, 308);
 }
 

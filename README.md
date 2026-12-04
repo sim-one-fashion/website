@@ -131,3 +131,22 @@ The portable build runs Vinext directly without a host `timeout` command. The ma
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+## SIM One Fashion on Netlify
+
+Import the GitHub repository and select its deployment branch. Netlify reads
+`netlify.toml` and deploys the Next.js server, including the catalogue,
+checkout, homepage reviews, blog and staff admin.
+
+The application uses the existing Supabase project for its catalogue, review
+records, blog, media and staff accounts. Supabase Auth sends staff email through
+the existing ZeptoMail SMTP configuration. Keep those credentials in Supabase.
+The Google Places endpoint optionally reads `GOOGLE_PLACES_API_KEY` and
+`GOOGLE_PLACES_ID` from the Netlify runtime environment.
+
+Add `simonefashion.com` as the production domain in Netlify, then apply the web
+DNS records it provides. Preserve the existing mail and verification records.
+In Supabase Authentication URL Configuration, set the Site URL to
+`https://simonefashion.com` and allow `https://simonefashion.com/admin` for staff
+activation and password recovery. Check the homepage, sitemap, catalogue,
+checkout and staff login on the production domain before sharing it.

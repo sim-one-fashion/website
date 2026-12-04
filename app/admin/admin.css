@@ -48,7 +48,7 @@ body:has(.admin-workspace) { background: var(--sim-white); }
 .admin-workspace button { min-height: 44px; margin: 0; border-radius: var(--sim-button-radius); padding: .45rem .75rem; font: var(--sim-action-weight) var(--sim-action-size)/1.35 var(--sim-font); letter-spacing: inherit; color: var(--sim-white); background: var(--sim-black); }
 .admin-workspace .admin-navigation button { width: 100%; text-align: start; background: transparent; color: var(--sim-black); font-weight: var(--sim-section-heading-weight); }
 .admin-workspace .admin-navigation button:hover, .admin-workspace .admin-navigation button[aria-current="page"] { background: var(--sim-gold-wash); color: var(--sim-gold-ink); }
-.admin-workspace .admin-navigation button[aria-current="page"] { background: var(--sim-gold-tint); box-shadow: inset 3px 0 var(--sim-gold); }
+.admin-workspace .admin-navigation button[aria-current="page"] { background: var(--sim-gold); box-shadow: inset 3px 0 var(--sim-gold); }
 .admin-content { min-width: 0; padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid var(--sim-line); border-radius: 1rem; background: var(--sim-white); }
 .admin-section-heading { flex-wrap: wrap; margin-bottom: 1.2rem; }
 .admin-section-heading p { margin-top: .38rem; color: var(--sim-muted); }

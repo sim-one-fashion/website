@@ -145,3 +145,8 @@
     padding: 3px;
   }
 }
+
+@media (min-width: 761px) {
+  .sim-store-header .sim-store-middle > .sim-header-search { margin-inline: auto; max-width: 36rem; }
+  .sim-store-header .sim-store-middle > .sim-header-actions { margin-inline-start: 0; }
+}

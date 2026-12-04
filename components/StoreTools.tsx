@@ -13,7 +13,7 @@ export default function StoreTools() {
     const store = document.createElement('script');
     store.id = 'sim-one-store-script';
     store.type = 'module';
-    store.src = '/store/store-catalogue.js';
+    store.src = '/store/store-catalogue.js?v=cart-count';
     document.head.appendChild(store);
   }, []);
 

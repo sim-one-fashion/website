@@ -174,7 +174,7 @@ body.home {
 }
 .home .elementor.elementor-22130 .sim-hero-actions > .sim-hero-cta:hover {
   color: var(--sim-black);
-  background: var(--sim-gold-tint);
+  background: var(--sim-gold);
 }
 .home .sim-hero-actions > .sim-hero-cta:focus-visible {
   outline: 2px solid var(--sim-gold-ink);
@@ -194,13 +194,13 @@ body.home {
   padding: .3rem .72rem;
   border: 1px solid var(--sim-gold-rule);
   border-radius: 999px;
-  background: var(--sim-gold-tint);
+  background: var(--sim-gold);
   color: var(--sim-black);
   font-size: .8125rem;
   font-weight: 500;
   text-decoration: none;
 }
-.home .sim-hero-categories a:hover { background: var(--sim-gold-rule); }
+.home .sim-hero-categories a:hover { background: var(--sim-gold); }
 .home .sim-hero-categories a:focus-visible {
   outline: 2px solid var(--sim-gold-ink);
   outline-offset: 3px;
@@ -208,3 +208,6 @@ body.home {
 @media (max-width: 760px) {
   .home .sim-hero-categories { justify-content: center; }
 }
+
+.home .sim-hero-copy, .home .sim-hero-categories { position: relative; z-index: 2; }
+.home .sim-hero-categories a { pointer-events: auto; color: #121212; background: var(--sim-gold); }

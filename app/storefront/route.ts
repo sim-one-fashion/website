@@ -1,1 +1,1 @@
-export { GET, HEAD } from '../route';
+export { GET, HEAD } from '../storefront.html/route';

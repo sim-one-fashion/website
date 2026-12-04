@@ -1,5 +1,4 @@
-export const previewOrigin = 'https://sim-one-backend-preview.theestheradebayo.chatgpt.site';
-export const siteOrigin = new URL(process.env.SITE_URL || process.env.URL || previewOrigin).origin;
+export const siteOrigin = 'https://simonefashion.com';
 export const brandName = 'SIM One Fashion';
 export const siteDescription = 'Shop Nigerian menswear from SIM One Fashion, including kaftans, agbada, danshiki and suits. Ready-to-wear and made-to-measure clothing with worldwide delivery.';
 export const shareImage = '/studio/demo/agbada.webp';

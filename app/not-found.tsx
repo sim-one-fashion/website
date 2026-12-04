@@ -15,7 +15,7 @@ export default function NotFound() {
           <p>This link may be out of date, or the page may have moved.</p>
           <div className="actions">
             <a className="btn" href="/shop">Browse the collection</a>
-            <a href="/storefront">Back to homepage</a>
+            <a href="/">Back to homepage</a>
           </div>
         </section>
       </main>

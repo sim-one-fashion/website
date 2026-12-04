@@ -1,7 +1,7 @@
 import BlogIndex from './BlogIndex';
 import SocialLinks from './SocialLinks';
 import { AcademyPage, BulkPage, ContactPage } from './ServicePages';
-import Markdown from 'react-markdown';
+import BlogArticle from './BlogArticle';
 import AboutPage from './AboutPage';
 import ContactForm from './ContactForm';
 import MeasurementForm from './MeasurementForm';
@@ -28,20 +28,26 @@ export default async function Site({parts=[],filter='',search=''}:{parts?:string
  if (entries && !shop) entries = entries.lte('publish_at', publishedAt);
  if (entries && slug) entries = entries.eq('slug', slug);
 
- const [config, copy, catalogue, result, academy] = await Promise.all([
+ const [config, copy, catalogue, result, academy, recent] = await Promise.all([
    db.from('business_settings').select('address,phone,email,whatsapp_phone,announcement,social_links')
-     .eq('id', 1).abortSignal(AbortSignal.timeout(5000)).maybeSingle(),
-   (page === 'home' ? sectionQuery : sectionQuery.eq('section_key', page)).abortSignal(AbortSignal.timeout(5000)),
-   listing && !slug
+     .eq('id', 1).abortSignal(AbortSignal.timeout(10000)).maybeSingle(),
+   (page === 'home' ? sectionQuery : sectionQuery.eq('section_key', page)).abortSignal(AbortSignal.timeout(10000)),
+   listing && (!slug || !shop)
      ? db.from(shop ? 'product_categories' : 'blog_categories').select('id,name')
-       .order('name').abortSignal(AbortSignal.timeout(5000))
+       .order('name').abortSignal(AbortSignal.timeout(10000))
      : null,
-   entries?.order(shop ? 'created_at' : 'publish_at', { ascending: false }).abortSignal(AbortSignal.timeout(5000)),
+   entries?.order(shop ? 'created_at' : 'publish_at', { ascending: false }).abortSignal(AbortSignal.timeout(10000)),
    page === 'academy'
-     ? db.from('academy_programmes').select('*').eq('status', 'published').abortSignal(AbortSignal.timeout(5000))
+     ? db.from('academy_programmes').select('*').eq('status', 'published').abortSignal(AbortSignal.timeout(10000))
+     : null,
+   page === 'blog' && slug
+     ? db.from('blog_posts').select('slug,title,excerpt,cover_image_path,publish_at')
+       .eq('status', 'published').lte('publish_at', publishedAt).neq('slug', slug)
+       .order('publish_at', { ascending: false }).limit(3).abortSignal(AbortSignal.timeout(10000))
      : null,
  ]);
- const settings=config.data||{address:undefined,phone:undefined,email:undefined,whatsapp_phone:'2348034150577',announcement:undefined,social_links:undefined};const content=Object.fromEntries((copy.data||[]).map(r=>[r.section_key,r.published_content]));
+ const settings: Partial<NonNullable<typeof config.data>> = config.data ?? { whatsapp_phone: '2348034150577' };
+ const content=Object.fromEntries((copy.data||[]).map(r=>[r.section_key,r.published_content]));
  const [title,description]=sections[page as keyof typeof sections]||[titles[page],''];
  const heading=content[page]?.title||title, text=content[page]?.description||description;
  const email = typeof settings.email === 'string' && /^[^\s@?,]+@[^\s@?,]+\.[^\s@?,]+$/.test(settings.email.trim()) ? settings.email.trim() : '';
@@ -63,12 +69,11 @@ export default async function Site({parts=[],filter='',search=''}:{parts?:string
    body = <BlogIndex heading={heading} posts={rows}
      categories={cats.filter(category => usedCategories.has(category.id) || category.name === filter)}
      filter={filter} search={search} />;
+ } else if (!shop) {
+   const post = rows[0];
+   body = <BlogArticle post={post} recent={recent?.data ?? []}
+     category={cats.find(category => category.id === post.category_id)?.name} />;
  } else {
- const categoryId = !shop && slug ? rows[0].category_id : null;
- const related = categoryId ? (await db.from('blog_posts').select('title,slug')
-   .eq('category_id',categoryId).eq('status','published')
-   .lte('publish_at',new Date().toISOString()).neq('slug',slug)
-   .order('publish_at',{ascending:false}).limit(3)).data || [] : [];
  body=<section className={shop ? `inner tall shop-page${slug ? ' shop-detail' : ''}` : 'inner tall blog-page'}><small>{shop?'Menswear':'News and updates'}</small><h1>{slug?(rows[0].name||rows[0].title):heading}</h1>{!slug&&<form className="filters"><input name="q" aria-label="Search" placeholder={shop?'Search the collection':'Search articles'} defaultValue={search}/><select aria-label="Category" name="category" defaultValue={filter}><option value="">All categories</option>{cats.map(c=><option key={c.id} value={c.name}>{c.name}</option>)}</select><button>Filter</button></form>}{!rows.length&&<p>{search||filter?'No published entries match your selection.':shop?'Contact the studio for current availability.':'Studio updates will appear here.'}</p>}<div className={slug?'detail':'grid'}>{rows.map(r=><article key={r.id}>
   {shop && slug ? <div className="shop-detail-gallery">{(slug?(r.image_paths||[r.cover_image_path]):[r.image_paths?.[0]||r.cover_image_path]).filter(Boolean).map((im:string)=><img src={media(im)} alt={r.name||r.title} loading={slug ? undefined : "lazy"} key={im}/>)}</div> : (slug?(r.image_paths||[r.cover_image_path]):[r.image_paths?.[0]||r.cover_image_path]).filter(Boolean).map((im:string)=><img src={media(im)} alt={r.name||r.title} loading={slug ? undefined : "lazy"} key={im}/>)}
   <div className={shop && slug ? 'shop-detail-copy' : undefined}>{!slug&&<h3><a href={'/'+page+'/'+r.slug}>{r.name||r.title} ↗</a></h3>}{shop && Number.isSafeInteger(r.price_kobo) && r.price_kobo > 0
@@ -76,7 +81,7 @@ export default async function Site({parts=[],filter='',search=''}:{parts?:string
       <span data-store-price={r.price_kobo}>{money(r.price_kobo)}</span>
       <button type="button">Add to cart</button>
     </div>
-  : <p>{shop ? 'Price on enquiry' : r.excerpt}</p>}{slug&&<><div className="prose">{shop?r.description:<Markdown>{r.body?.text||''}</Markdown>}</div>{shop&&<a className="btn" href={contact('Hello SIM One, I am interested in '+r.name)}>Enquire about this piece ↗</a>}</>}</div></article>)}</div>{related.length>0&&<section aria-labelledby="related-articles"><h2 id="related-articles">Related articles</h2><ul>{related.map(post=><li key={post.slug}><a href={'/blog/'+post.slug}>{post.title}</a></li>)}</ul></section>}</section>
+  : <p>{shop ? 'Price on enquiry' : r.excerpt}</p>}{slug&&<><div className="prose">{r.description}</div>{shop&&<a className="btn" href={contact('Hello SIM One, I am interested in '+r.name)}>Enquire about this piece ↗</a>}</>}</div></article>)}</div></section>
  }
  } else if (page === 'contact') {
    const phones = String(settings.phone || '').split(/[,\n]+/).map(number => number.trim()).filter(Boolean);
@@ -108,7 +113,7 @@ export default async function Site({parts=[],filter='',search=''}:{parts?:string
    const isCustom = page === 'custom-clothing';
    body = <>
      <section className="feature service">
-       <img src={'/studio/' + pathImages[page] + '.webp'} alt="SIM One Fashion studio concept" />
+       <img src={isCustom ? '/studio/client/embroidery.webp' : '/studio/' + pathImages[page] + '.webp'} alt={isCustom ? 'Four SIM One garments showing different pocket and placket embroidery' : 'SIM One Fashion studio concept'} />
        <div className="service-intro-copy">
          <small>{page.replaceAll('-', ' ')}</small>
          <h1>{heading}</h1>

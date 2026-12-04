@@ -17,6 +17,7 @@ const navigation = {
   overview: { label: 'Overview', description: 'Choose what you want to work on.' },
   products: { label: 'Products', description: 'Add clothing, upload photos and set prices.' },
   product_categories: { label: 'Product categories', description: 'Organise the clothing collection.' },
+  site_reviews: { label: 'Site reviews', description: 'Add, edit or remove reviews shown on the homepage.' },
   blog_posts: { label: 'Blog posts', description: 'Write, publish or schedule articles.' },
   blog_categories: { label: 'Blog categories', description: 'Group posts by topic.' },
   academy_programmes: { label: 'Academy', description: 'Manage training programmes and fees.' },
@@ -28,6 +29,7 @@ type Table = Exclude<Tab, 'overview'>;
 type PageCopy = { title: string; description: string };
 type Entry = {
   id?: string | number; name?: string; title?: string; slug?: string; status?: string;
+  rating?: number; source?: string;
   section_key?: string; description?: string; price_kobo?: number; fee_kobo?: number;
   category_id?: string; image_paths?: string[]; cover_image_path?: string;
   registration_details?: string; draft_content?: PageCopy; published_content?: PageCopy;
@@ -36,14 +38,14 @@ type Entry = {
 const groups: { label: string; tabs: Tab[] }[] = [
   { label: 'Store', tabs: ['products', 'product_categories'] },
   { label: 'Blog', tabs: ['blog_posts', 'blog_categories'] },
-  { label: 'Website', tabs: ['academy_programmes', 'site_sections', 'business_settings'] },
+  { label: 'Website', tabs: ['site_reviews', 'academy_programmes', 'site_sections', 'business_settings'] },
 ];
 const singular: Partial<Record<Table, string>> = {
-  products: 'product', product_categories: 'category', blog_categories: 'category',
+  site_reviews: 'review', products: 'product', product_categories: 'category', blog_categories: 'category',
   academy_programmes: 'programme', site_sections: 'page', business_settings: 'business details',
 };
 const editablePages = {
-  home: 'Homepage', testimonials: 'Homepage testimonial',
+  home: 'Homepage',
   'custom-clothing': 'Custom clothing', 'bulk-production': 'Bulk production', academy: 'Academy',
   '48-hour-production': '48-hour production', about: 'About Us',
 };
@@ -230,6 +232,7 @@ export default function Admin() {
     });
   }
 
+  const review = tab === 'site_reviews';
   const product = tab === 'products';
   const category = tab === 'product_categories' || tab === 'blog_categories';
   const academy = tab === 'academy_programmes';
@@ -256,6 +259,11 @@ export default function Admin() {
         payload.social_links = socialLinks;
         if (payload.whatsapp_phone) payload.whatsapp_phone = whatsappNumber(payload.whatsapp_phone);
         payload.id = 1;
+      } else if (review) {
+        if (!label || !read('description')) throw new Error('Enter the reviewer name and their review.');
+        const changed = entry.name !== label || entry.description !== read('description') || entry.rating !== Number(read('rating'));
+        payload = { name: label, description: read('description'), rating: Number(read('rating')), status: read('status'),
+          source: changed ? 'Customer review' : entry.source || 'Customer review' };
       } else if (section) {
         const copy = { title: label, description: read('description') };
         if (entry.section_key === 'testimonials' && read('status') === 'published' && !copy.description) {
@@ -376,7 +384,7 @@ export default function Admin() {
             {status}
             {tab === 'overview' ? (
               <div className="admin-shortcuts">
-                {(['products', 'blog_posts', 'academy_programmes', 'site_sections', ...(role === 'owner' ? ['business_settings'] : [])] as Tab[]).map(key =>
+                {(['products', 'blog_posts', 'blog_categories', 'site_reviews', 'academy_programmes', 'site_sections', ...(role === 'owner' ? ['business_settings'] : [])] as Tab[]).map(key =>
                   <button type="button" className="admin-shortcut" key={key} onClick={() => openTab(key)}>
                     <strong>{navigation[key].label}</strong><span>{navigation[key].description}</span>
                   </button>)}
@@ -394,8 +402,11 @@ export default function Admin() {
                     {profiles.map(profile => <Field key={profile.icon} name={profile.icon} label={profile.name + ' link'}
                       type="url" value={entry.social_links && Object.hasOwn(entry.social_links, profile.icon) ? entry.social_links[profile.icon] : profile.href} />)}
                   </> : <>
-                    <Field name="label" label={entry.section_key === 'testimonials' ? 'Customer name or attribution' : section ? 'Page heading' : academy ? 'Programme name' : product ? 'Product name' : 'Category name'}
+                    <Field name="label" label={review ? 'Reviewer name' : entry.section_key === 'testimonials' ? 'Customer name or attribution' : section ? 'Page heading' : academy ? 'Programme name' : product ? 'Product name' : 'Category name'}
                       value={entry.name || entry.title || entry.draft_content?.title || entry.published_content?.title} required />
+                    {review && <label>Star rating<select name="rating" defaultValue={entry.rating || 5}>
+                      {[5,4,3,2,1].map(value => <option value={value} key={value}>{value}</option>)}
+                    </select></label>}
                     {product && <div className="admin-field-row">
                       <label>Category<select name="category_id" defaultValue={entry.category_id || ''}>
                         <option value="">Uncategorised</option>
@@ -404,7 +415,7 @@ export default function Admin() {
                       <Field name="price" label="Price in naira (optional)" value={entry.price_kobo != null ? entry.price_kobo / 100 : ''} type="number" />
                     </div>}
                     {academy && <Field name="price" label="Fee in naira (optional)" value={entry.fee_kobo != null ? entry.fee_kobo / 100 : ''} type="number" />}
-                    {!category && <Area name="description" label={entry.section_key === 'testimonials' ? 'Customer quote' : product ? 'Description and sizes' : 'Description'}
+                    {!category && <Area name="description" label={review ? 'Review text' : entry.section_key === 'testimonials' ? 'Customer quote' : product ? 'Description and sizes' : 'Description'}
                       value={entry.description || entry.draft_content?.description || entry.published_content?.description} />}
                     {academy && <Area name="registration_details" label="Duration, eligibility and registration" value={entry.registration_details} />}
                     {product && <>

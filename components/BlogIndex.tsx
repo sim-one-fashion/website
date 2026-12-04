@@ -1,18 +1,5 @@
-import { media } from '@/lib/studio';
-
-type Category = { id: string | number; name: string };
-type Post = {
-  slug: string;
-  title: string;
-  excerpt?: string | null;
-  cover_image_path?: string | null;
-  category_id?: Category['id'] | null;
-  publish_at?: string | null;
-};
-
-const dateFormat = new Intl.DateTimeFormat('en-NG', {
-  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-});
+import { type BlogCategory, type BlogPost } from '@/lib/blog';
+import BlogCard from './BlogCard';
 
 function blogLink(category: string, search: string) {
   const query = new URLSearchParams();
@@ -23,12 +10,13 @@ function blogLink(category: string, search: string) {
 
 export default function BlogIndex({ heading, posts, categories, filter, search }: {
   heading: string;
-  posts: Post[];
-  categories: Category[];
+  posts: BlogPost[];
+  categories: BlogCategory[];
   filter: string;
   search: string;
 }) {
-  const featured = posts.length === 1 && !filter && !search;
+  const featured = !filter && !search ? posts[0] : undefined;
+  const remaining = featured ? posts.slice(1) : posts;
   const categoryNames = new Map(categories.map(category => [category.id, category.name]));
 
   return (
@@ -51,28 +39,16 @@ export default function BlogIndex({ heading, posts, categories, filter, search }
         </form>
       </div>
 
-      {posts.length ? <div className={featured ? 'sim-blog-cards sim-blog-featured' : 'sim-blog-cards'}>
-        {posts.map((post, index) => {
-          const category = post.category_id == null ? undefined : categoryNames.get(post.category_id);
-          const date = post.publish_at ? new Date(post.publish_at) : null;
-          return <article className="sim-blog-card" key={post.slug}>
-            <a href={'/blog/' + encodeURIComponent(post.slug)}>
-              {post.cover_image_path && <div className="sim-blog-cover">
-                <img src={media(post.cover_image_path)} alt="" loading={index < 3 ? 'eager' : 'lazy'} />
-              </div>}
-              <div className="sim-blog-card-copy">
-                {(category || (date && Number.isFinite(date.valueOf()))) && <div className="sim-blog-meta">
-                  {category && <span className="sim-blog-label">{category}</span>}
-                  {post.publish_at && date && Number.isFinite(date.valueOf()) &&
-                    <time dateTime={post.publish_at}>{dateFormat.format(date)}</time>}
-                </div>}
-                <h2>{post.title}</h2>
-                {post.excerpt && <p>{post.excerpt}</p>}
-              </div>
-            </a>
-          </article>;
-        })}
-      </div> : <div className="sim-blog-empty">
+      {posts.length ? <>
+        {featured && <div className="sim-blog-featured">
+          <BlogCard post={featured} featured
+            category={featured.category_id == null ? undefined : categoryNames.get(featured.category_id)} />
+        </div>}
+        {remaining.length > 0 && <section aria-label={featured ? 'More posts' : 'Articles'} className="sim-blog-cards">
+          {remaining.map(post => <BlogCard key={post.slug} post={post}
+            category={post.category_id == null ? undefined : categoryNames.get(post.category_id)} />)}
+        </section>}
+      </> : <div className="sim-blog-empty">
         <p>{filter || search ? 'No articles match your selection.' : 'Studio updates will appear here.'}</p>
         {(filter || search) && <a href="/blog">View all posts</a>}
       </div>}

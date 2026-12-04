@@ -1,16 +1,19 @@
 import { pageSeo, siteOrigin } from '@/lib/seo';
 import { publicDb } from '@/lib/studio';
 
-export const dynamic = 'force-dynamic';
-
+export const dynamic = "force-dynamic";
 export async function GET() {
   const [products, articles] = await Promise.all([
-    publicDb.from('products').select('slug').eq('status', 'published').abortSignal(AbortSignal.timeout(3500)),
+    publicDb.from('products').select('slug').eq('status', 'published').abortSignal(AbortSignal.timeout(10000)),
     publicDb.from('blog_posts').select('slug').eq('status', 'published')
-      .lte('publish_at', new Date().toISOString()).abortSignal(AbortSignal.timeout(3500)),
+      .lte('publish_at', new Date().toISOString()).abortSignal(AbortSignal.timeout(10000)),
   ]);
 
-  const pages = ['/storefront', ...Object.keys(pageSeo).map(page => '/' + page)];
+  if (products.error || articles.error) {
+    return new Response('Sitemap temporarily unavailable', { status: 503, headers: { 'Retry-After': '60' } });
+  }
+
+  const pages = ['/', ...Object.keys(pageSeo).map(page => '/' + page)];
   for (const item of products.data ?? []) pages.push('/shop/' + encodeURIComponent(item.slug));
   for (const item of articles.data ?? []) pages.push('/blog/' + encodeURIComponent(item.slug));
 

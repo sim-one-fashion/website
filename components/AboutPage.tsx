@@ -27,7 +27,7 @@ export default function AboutPage({ heading, description }: { heading: string; d
             <p>{description}</p>
             <a className="btn" href="/shop">Explore the collection</a>
           </div>
-          <img src="/studio/demo/agbada.webp" alt="Sky-blue Nigerian agbada with embroidered detailing" fetchPriority="high" />
+          <img src="/studio/client/studio-sign.webp" alt="Cream and dark garments beneath the SIM One Fashion studio sign" fetchPriority="high" />
         </section>
 
         <dl className="about-figures" aria-label="SIM One Fashion in numbers">

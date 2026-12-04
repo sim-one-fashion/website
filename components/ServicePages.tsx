@@ -8,7 +8,7 @@ export function BulkPage({ quote, heading, description }: { quote: string; headi
     <section className="sim-draft-hero sim-bulk-hero">
       <div className="sim-service-width">
         <small>Bulk production</small>
-        <h1>{heading || <>A <em>production</em><br />partner for your label.</>}</h1>
+        <h1>{heading ? heading.split(/(\bproduction\b)/i).map((part, index) => index % 2 ? <em key={index}>{part}</em> : part) : <>A <em>production</em><br />partner for your label.</>}</h1>
         <p>{description || 'We produce kaftans, senator sets and other native menswear for clothing brands.'}</p>
         <p><strong>Minimum order: 10 pieces</strong></p>
         <a className="btn" href={quote}>Request a quote</a>
@@ -20,7 +20,7 @@ export function BulkPage({ quote, heading, description }: { quote: string; headi
     <section className="sim-service-width sim-service-section">
       <h2>How it works</h2>
       <div className="sim-service-split">
-        <img className="sim-service-photo" src={imageRoot + 'bulk-workshop.webp'} alt="Illustrative garment sewing workshop" loading="lazy" />
+        <img className="sim-service-photo" src="/studio/client/production-batch.webp" alt="Stacks of finished SIM One garments packed in the studio" loading="lazy" />
         <div>
           <p>Share your designs, quantities, sizes, fabric requirements, destination and target date for a quotation.</p>
           <ol className="sim-production-steps">
@@ -50,7 +50,7 @@ export function AcademyPage({ programmes, contact, heading, description }: { pro
           <p>{description || 'Training for aspiring designers and practising tailors. Learn pattern drafting, fabric cutting, industrial sewing and the business of fashion.'}</p>
           <a className="btn" href="#programme">View programme</a>
         </div>
-        <img className="sim-academy-mentor" src={imageRoot + 'academy-mentor.webp'} alt="Illustrative portrait of a fashion designer" fetchPriority="high" />
+        <img className="sim-academy-mentor" src="/studio/academy-stock-mentor.webp?v=8484131" alt="Fashion designer standing behind a rail of finished garments" fetchPriority="high" />
       </div>
     </section>
     <ul className="sim-service-strip" aria-label="Training benefits">
@@ -76,8 +76,8 @@ export function AcademyPage({ programmes, contact, heading, description }: { pro
     </section>
     <section className="sim-service-width sim-service-section sim-service-split">
       <div className="sim-academy-panes">
-        <img src={imageRoot + 'academy-drafting.webp'} alt="Illustrative pattern drafting training" loading="lazy" />
-        <img src={imageRoot + 'academy-sewing.webp'} alt="Illustrative industrial sewing training" loading="lazy" />
+        <img src="/studio/academy-stock-drafting.webp?v=8483977" alt="Fashion designer drafting a pattern on blue fabric" loading="lazy" />
+        <img src="/studio/academy-stock-sewing.webp?v=9849636" alt="Fashion designer working with fabric at a studio table" loading="lazy" />
       </div>
       <div>
         <h2>What you can learn</h2>

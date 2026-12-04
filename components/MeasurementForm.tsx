@@ -3,9 +3,9 @@
 import { useState, type FormEvent } from 'react';
 
 const shoulder = ['shoulder', 'Shoulder width', 'Measure across your back from shoulder point to shoulder point.'] as const;
-const chest = ['chest', 'Chest', 'Measure around the fullest part of your chest.'] as const;
+const chest = ['chest', 'Chest circumference', 'Measure around the fullest part of your chest.'] as const;
 const neck = ['neck', 'Neck', 'Measure around the base of your neck.'] as const;
-const belly = ['belly', 'Belly', 'Measure around the fullest part of your stomach.'] as const;
+const belly = ['belly', 'Belly circumference', 'Measure around the fullest part of your stomach.'] as const;
 const sleeve = ['sleeve', 'Sleeve length', 'Measure from your shoulder point to where you want the sleeve to end.'] as const;
 
 const garments = [
@@ -41,9 +41,9 @@ const garments = [
   { id: 'trousers', label: 'Trousers', fields: [
     ['length', 'Trouser length', 'Measure from your waistband down the outside of your leg to the desired hem.'],
     ['waist', 'Waist', 'Measure around where you want the waistband to sit.'],
-    ['thigh', 'Thigh', 'Measure around the fullest part of your upper thigh.'],
+    ['thigh', 'Lap (thigh circumference)', 'Measure around the fullest part of your upper thigh.'],
     ['calf', 'Calf', 'Measure around the widest part of your calf.'],
-    ['opening', 'Ankle opening', 'Measure around the hem of a trouser leg with the opening you want.'],
+    ['opening', 'Base (ankle opening)', 'Measure around the hem of a trouser leg with the opening you want.'],
     ['hip', 'Hip', 'Measure around the widest part of your hips and seat.'],
   ] },
 ] as const;
@@ -87,7 +87,12 @@ export default function MeasurementForm({ whatsapp, email }: { whatsapp: string;
         return value ? [label + ': ' + value + ' ' + unit] : [];
       }),
     }));
-    if (!groups.some(group => group.lines.length)) {
+    const emptyGroup = groups.find(group => !group.lines.length);
+    if (emptyGroup) {
+      setError('Add a measurement for ' + emptyGroup.label + ' or deselect that garment.');
+      return;
+    }
+    if (!groups.length) {
       setError('Add at least one measurement, or choose “I need help measuring”.');
       form.querySelector<HTMLInputElement>('.measurement-group:not([hidden]) input')?.focus();
       return;
@@ -127,6 +132,7 @@ export default function MeasurementForm({ whatsapp, email }: { whatsapp: string;
           ))}
         </div>
       </fieldset>
+      {selected.includes('kaftan') && !selected.includes('trousers') && <p>Ordering a Kaftan set? <button type="button" onClick={() => select('trousers', true)}>Add trouser measurements</button></p>}
       <a className="measurement-help-link" href={help}>I need help measuring</a>
 
       {selected.length > 0 && <div className="measurement-unit">

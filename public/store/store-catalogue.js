@@ -190,19 +190,37 @@ function initialize() {
     'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
     'M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z',
   ]));
-  const dialog = make('dialog', '', 'store-cart');
+  const dialog = make('section', '', 'store-cart');
+  dialog.id = 'store-cart';
+  dialog.hidden = true;
   dialog.setAttribute('aria-labelledby', 'store-cart-heading');
   const feedback = make('div', '', 'store-feedback');
   feedback.setAttribute('role', 'status');
+  let feedbackTimer;
   const openCart = button('', () => {
-    review = undefined;
-    message = '';
+    if (!dialog.hidden) {
+      hideCart();
+      return;
+    }
+    dialog.hidden = false;
+    document.body.classList.add('store-cart-visible');
+    openCart.setAttribute('aria-expanded', 'true');
+    floatingCart.setAttribute('aria-expanded', 'true');
     renderCart();
-    dialog.showModal();
+    dialog.querySelector('[data-cart-control="close"]').focus();
   });
   openCart.className = 'store-cart-toggle';
-  openCart.setAttribute('aria-haspopup', 'dialog');
+  openCart.setAttribute('aria-controls', dialog.id);
+  openCart.setAttribute('aria-expanded', 'false');
   const cartCount = make('span', '', 'store-cart-count');
+  const floatingCart = button('', () => openCart.click());
+  floatingCart.className = 'store-floating-cart';
+  floatingCart.hidden = true;
+  floatingCart.setAttribute('aria-controls', dialog.id);
+  floatingCart.setAttribute('aria-expanded', 'false');
+  const floatingLabel = make('span', '', 'store-floating-label');
+  const floatingCount = make('strong', '', 'store-floating-count');
+  floatingCart.append(floatingLabel, floatingCount);
   cartCount.setAttribute('aria-hidden', 'true');
   openCart.append(toolbarIcon([
     'M5 7h14l1 13H4L5 7Z',
@@ -213,7 +231,19 @@ function initialize() {
   rateStatus.setAttribute('role', 'status');
   rateStatus.hidden = true;
   tools.append(language.label, money.label, openCart, rateStatus);
-  document.body.append(dialog, feedback);
+  document.body.append(dialog, floatingCart, feedback);
+
+  function hideCart() {
+    dialog.hidden = true;
+    document.body.classList.remove('store-cart-visible');
+    openCart.setAttribute('aria-expanded', 'false');
+    floatingCart.setAttribute('aria-expanded', 'false');
+  }
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    hideCart();
+    openCart.focus();
+  });
 
   function updateQuantity(slug, quantity) {
     revision++;
@@ -224,6 +254,13 @@ function initialize() {
     render();
   }
 
+  function showCartFeedback(text) {
+    feedback.textContent = text;
+    clearTimeout(feedbackTimer);
+    feedback.classList.add('store-feedback-visible');
+    feedbackTimer = setTimeout(() => feedback.classList.remove('store-feedback-visible'), 3500);
+  }
+
   function enableBuy(buy) {
     const control = buy.querySelector('button') || make('button', 'Add to cart');
     control.type = 'button';
@@ -232,6 +269,10 @@ function initialize() {
       const { slug, name, price } = buy.dataset;
       if (!slug || !name || !Number.isSafeInteger(Number(price)) || Number(price) <= 0) return;
       const existing = items.find(item => item.slug === slug);
+      if (existing?.quantity >= 20 || (!existing && items.length >= 20)) {
+        showCartFeedback(translate('Cart limit reached'));
+        return;
+      }
       if (existing) updateQuantity(slug, Math.min(existing.quantity + 1, 20));
       else if (items.length < 20) {
         revision++;
@@ -239,8 +280,11 @@ function initialize() {
         persist();
         render();
       }
-      feedback.textContent = translate('Added to cart');
-      if (!dialog.open) openCart.click();
+      const count = items.reduce((sum, item) => sum + item.quantity, 0);
+      showCartFeedback(translate('Added to cart') + ' · ' + translate(name) + ' · ' + translate('Cart') + ' (' + count + ')');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        floatingCount.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 300 });
+      }
     });
   }
   document.querySelectorAll('[data-store-buy]').forEach(enableBuy);
@@ -413,16 +457,23 @@ function initialize() {
     const focused = document.activeElement?.dataset?.cartControl;
     const title = make('h2', translate(review ? 'Review your order' : 'Cart'));
     title.id = 'store-cart-heading';
-    const close = button(translate('Close'), () => dialog.close());
+    const close = button('×', () => { hideCart(); openCart.focus(); });
+    close.setAttribute('aria-label', translate('Close'));
     close.dataset.cartControl = 'close';
     const top = make('div', '', 'store-cart-top');
     top.append(title, close);
-    dialog.replaceChildren(top);
+    const list = make('div', '', 'store-cart-items');
+    const summary = make('div', '', 'store-cart-summary');
+    const keepShopping = button(translate('Continue shopping'), () => { hideCart(); openCart.focus(); });
+    keepShopping.className = 'store-continue';
+    keepShopping.dataset.cartControl = 'continue';
+    const scrollPosition = dialog.querySelector('.store-cart-items')?.scrollTop || 0;
+    dialog.replaceChildren(top, list, summary);
     if (!items.length) {
-      dialog.append(make('p', translate('Your cart is empty.')));
+      list.append(make('p', translate('Your cart is empty.')));
       const shop = make('a', translate('Continue shopping'), 'store-send');
       shop.href = '/shop';
-      dialog.append(shop);
+      summary.append(shop);
       if (focused) close.focus();
       return;
     }
@@ -448,21 +499,23 @@ function initialize() {
         stepper.append(decrement, make('span', String(item.quantity)), increment);
       }
       line.append(detail, stepper);
-      dialog.append(line);
+      list.append(line);
     }
+    list.scrollTop = scrollPosition;
     const subtotal = make('div', '', 'store-cart-total');
     subtotal.append(make('span', translate('Subtotal')), make('span', formatPrice(total)));
-    dialog.append(subtotal);
-    if (review) dialog.append(make('p', translate('The studio will confirm prices before payment.')));
-    if (currency !== 'NGN' && rates[currency]) dialog.append(make('p', translate('Estimated conversion') + ' · ' + formatPrice(total, 'NGN')));
-    if (currency !== 'NGN' && !rates[currency] && !waitingForRates) dialog.append(make('p', translate('Exchange rates unavailable. Showing NGN.')));
+    summary.append(subtotal);
+    if (review) summary.append(make('p', translate('The studio will confirm prices before payment.')));
+    if (currency !== 'NGN' && rates[currency]) summary.append(make('p', translate('Estimated conversion') + ' · ' + formatPrice(total, 'NGN')));
+    if (currency !== 'NGN' && !rates[currency] && !waitingForRates) summary.append(make('p', translate('Exchange rates unavailable. Showing NGN.')));
     if (message) {
       const alert = make('p', translate(message));
       alert.setAttribute('role', 'alert');
-      dialog.append(alert);
+      summary.append(alert);
     }
+    summary.append(keepShopping);
     if (review) {
-      dialog.append(make('p', translate('The studio confirms availability, delivery and payment in WhatsApp.')));
+      summary.append(make('p', translate('The studio confirms availability, delivery and payment in WhatsApp.')));
       const send = make('a', translate('Send order request on WhatsApp'), 'store-send');
       const lines = items.map(item => item.quantity + ' × ' + item.name);
       const baseTotal = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(total / 100);
@@ -473,14 +526,14 @@ function initialize() {
       const back = button(translate('Back to cart'), () => { review = undefined; renderCart(); });
       const actions = make('div', '', 'store-cart-actions');
       actions.append(send, back);
-      dialog.append(actions);
+      summary.append(actions);
       if (focused) send.focus();
     } else {
       const proceed = button(translate(loadingCheckout ? 'Checking your order…' : 'Checkout'), checkout);
       proceed.disabled = loadingCheckout;
       proceed.dataset.cartControl = 'checkout';
-      dialog.append(proceed);
-      if (focused && dialog.open) {
+      summary.append(proceed);
+      if (focused && !dialog.hidden) {
         const next = [...dialog.querySelectorAll('[data-cart-control]')].find(control => control.dataset.cartControl === focused && !control.disabled);
         (next || close).focus();
       }
@@ -502,6 +555,10 @@ function initialize() {
     openCart.setAttribute('aria-label', translate('Cart') + ' (' + quantity + ')');
     cartCount.textContent = quantity > 99 ? '99+' : String(quantity);
     cartCount.hidden = quantity === 0;
+    floatingCart.hidden = quantity === 0;
+    floatingLabel.textContent = translate('Cart');
+    floatingCount.textContent = String(quantity);
+    floatingCart.setAttribute('aria-label', translate('Cart') + ' (' + quantity + ')');
     for (const price of document.querySelectorAll('[data-store-price]')) {
       const kobo = Number(price.dataset.storePrice);
       price.textContent = formatPrice(kobo);
@@ -509,7 +566,7 @@ function initialize() {
         ? translate('Estimated conversion') + ' · ' + formatPrice(kobo, 'NGN')
         : currency !== 'NGN' && !waitingForRates ? translate('Exchange rates unavailable. Showing NGN.') : '';
     }
-    if (dialog.open) renderCart();
+    if (!dialog.hidden) renderCart();
   }
 
   window.addEventListener('storage', event => {
