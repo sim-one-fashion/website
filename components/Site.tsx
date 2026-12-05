@@ -185,18 +185,19 @@ export default async function Site({parts=[],filter='',search='',collection,fabr
          </a>
        </div>
      </section>
+     {isCustom && <section className="inner measurement-section">
+       <h2 id="measurements">Start your custom order</h2>
+       {whatsapp || email ? <MeasurementForm whatsapp={whatsapp} email={email} /> : <a href="/contact">Contact the studio to share your measurements</a>}
+     </section>}
      {isCustom && <section className="inner custom-order-guide" aria-labelledby="custom-order-guide-title">
-       <h2 id="custom-order-guide-title">A men’s tailor in Jos, with remote ordering</h2>
+       <h2 id="custom-order-guide-title">Order custom menswear from Jos</h2>
+       <p>We deliver across Nigeria and worldwide.</p>
        <p>Visit SIM One Fashion in Jos for a fitting, or send us your measurements from wherever you are. We make kaftans, agbada, senator outfits and suits to measure.</p>
        <h3>How do I order from outside Jos?</h3>
        <p>Choose a style from the collection or share a reference photo. Send the measurements requested for your garment and tell us where you want it delivered. We’ll confirm the fabric, fit, quote and delivery arrangements before production.</p>
        <h3>What will my outfit cost?</h3>
        <p>Fabric prices appear on the relevant product pages. Ask the studio for a quote if you want changes to the design or extra finishing.</p>
        <p className="collection-page-links"><a href="/collections/kaftans">Men’s kaftans</a> · <a href="/collections/agbada-babanriga">Agbada</a> · <a href="/collections/senator-wear">Senator wear</a> · <a href="/collections/suits">Men’s suits</a></p>
-     </section>}
-     {isCustom && <section className="inner measurement-section">
-       <h2 id="measurements">Start your custom order</h2>
-       {whatsapp || email ? <MeasurementForm whatsapp={whatsapp} email={email} /> : <a href="/contact">Contact the studio to share your measurements</a>}
      </section>}
      {details[page] && <section className="inner">
        <h2>How it works</h2>
