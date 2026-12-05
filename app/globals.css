@@ -130,9 +130,6 @@
   .studio-main .service .service-intro-copy { grid-row: 1; }
   .studio-main .service .service-minimum { display: block; margin: 12px 0 0; color: var(--sim-gold-ink); }
   .studio-main .service p:last-child { margin-bottom: 0; }
-  .studio-main .shop-page .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
-  .studio-main .shop-page .grid img { display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 8px; }
-  .studio-main .shop-page .grid h3 { font-size: 1rem; overflow-wrap: anywhere; }
   .studio-main .shop-detail img { display: block; width: auto; max-width: 100%; max-height: min(64svh, 420px); margin-inline: auto; }
   .studio-main .filters {
     display: grid;
@@ -170,6 +167,23 @@
   --studio-seam: var(--sim-gold-tint);
   --studio-brass: var(--sim-gold-ink);
 }
+body:has(> main.studio-main) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > main.studio-main {
+  flex: 1 0 auto;
+}
+
+main.studio-main + footer.sim-footer {
+  margin-bottom: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
 .studio-main {
   color: var(--studio-ink);
   background: var(--studio-paper);
@@ -191,13 +205,6 @@
   overflow-wrap: anywhere;
 }
 .studio-main .grid img { display: block; border-radius: 10px; }
-.studio-main .shop-page .grid img {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 30%;
-  background: var(--sim-gold-wash);
-}
-.studio-main .shop-page .grid img[src*="jalabia" i] { object-fit: contain; }
 .studio-main .blog-page .grid img { aspect-ratio: 16 / 9; object-fit: cover; }
 .studio-main .grid :is(h3, p, .store-buy) { margin-inline: .25rem; }
 .studio-main :is(h1,h2,h3) { letter-spacing: -.025em; }
@@ -235,22 +242,20 @@
 
 .studio-main .shop-page .grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.625rem, 2vw, 1.25rem);
 }
-
-.studio-main .shop-page .grid img {
-  aspect-ratio: 1;
-  object-fit: contain;
-}
-
 @media (min-width: 48rem) {
   .studio-main .shop-page .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
 @media (min-width: 68rem) {
   .studio-main .shop-page .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.studio-main .shop-detail .detail { max-width: 54rem; }
+.studio-main .shop-detail .detail {
+  max-width: 61rem;
+  margin-inline: auto;
+  background: #fff;
+}
 
 .shop-detail .detail article {
   display: grid;
@@ -271,7 +276,46 @@
   background: var(--sim-gold-wash);
 }
 
-.shop-detail-copy .prose { margin-block: .875rem; }
+.shop-detail-copy { min-width: 0; }
+.studio-main .shop-detail-copy h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 550;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.shop-detail-copy .shop-description {
+  margin: .65rem 0 1rem;
+  color: var(--sim-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.shop-detail-copy .store-buy { grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-block: .85rem .35rem; }
+.shop-detail-copy .store-fabric label span { overflow-wrap: anywhere; }
+.shop-detail-copy .store-price {
+  color: var(--studio-ink);
+  font-size: 1rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.shop-detail-copy .store-price [data-store-price] { white-space: normal; }
+.shop-detail-copy .store-buy button {
+  width: 100%;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 550;
+}
+.shop-enquiry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
 .studio-main .service img { max-height: clamp(12rem, 31vw, 25rem); }
 
 @media (max-width: 38rem) {
@@ -281,9 +325,7 @@
 
 .about-opening {
   color: var(--sim-black);
-  background:
-    linear-gradient(112deg, #ffffff45 0 17%, transparent 17% 73%, color-mix(in srgb, var(--sim-gold-wash) 36.9%, transparent) 73%),
-    linear-gradient(155deg, var(--sim-gold-tint), var(--sim-gold-tint) 62%, var(--sim-gold-wash));
+  background: var(--sim-white);
 }
 
 .about-hero {
@@ -312,8 +354,9 @@
   justify-self: end;
   object-fit: cover;
   object-position: center 32%;
-  border: 1px solid var(--sim-gold-ink);
+  border: 1px solid var(--sim-line);
   border-radius: 1rem;
+  box-shadow: .45rem .45rem 0 #f0f0ee;
 }
 
 .about-figures {
@@ -321,6 +364,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: min(calc(100% - 3rem), 46rem);
   margin: auto;
+  border-top: 1px solid var(--sim-line);
   text-align: center;
   padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.75rem);
 }
@@ -333,7 +377,7 @@
   padding: 0 clamp(.625rem, 2vw, 1.5rem);
 }
 
-.about-figures > div + div { border-inline-start: 1px solid color-mix(in srgb, var(--sim-gold-ink) 50.2%, transparent); }
+.about-figures > div + div { border-inline-start: 1px solid var(--sim-line); }
 .about-figures dd {
   margin: 0;
   font-size: clamp(2.25rem, 5vw, 3.75rem);
@@ -408,7 +452,7 @@
   .about-hero img { justify-self: start; width: min(90%, 18rem); aspect-ratio: 1; }
   .about-figures { grid-template-columns: 1fr; }
   .about-figures > div { flex-direction: row-reverse; justify-content: space-between; align-items: center; padding: .75rem 0; }
-  .about-figures > div + div { border-inline-start: 0; border-block-start: 1px solid color-mix(in srgb, var(--sim-gold-ink) 50.2%, transparent); }
+  .about-figures > div + div { border-inline-start: 0; border-block-start: 1px solid var(--sim-line); }
   .about-figures dt { text-align: end; }
 }
 
@@ -500,7 +544,7 @@
 .sim-contact-methods address { font-style: normal; }
 .sim-contact-methods a { display: block; text-decoration: underline; }
 .sim-contact-faq { align-items: start; }
-.sim-contact-faq details { border-bottom: 1px solid var(--studio-seam); }
+.sim-contact-faq details { border-bottom: 1px solid var(--sim-line); }
 .sim-contact-faq summary { cursor: pointer; padding-block: .75rem; font-weight: 650; }
 .sim-contact-close { background: var(--sim-gold-wash); margin: 0 1rem; padding: 2rem 1rem; border-radius: 1rem; text-align: center; }
 
@@ -607,9 +651,28 @@ body .studio-main .sim-blog-featured .sim-blog-card h2 { font-size: var(--sim-se
 .sim-contact-page .sim-contact-faq { width: min(calc(100% - 2rem), 60rem); }
 .sim-contact-page .sim-contact-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .75rem; list-style: none; }
 .sim-contact-page .sim-contact-faq summary::-webkit-details-marker { display: none; }
-.sim-contact-page .sim-contact-faq summary::after { content: '+'; font-size: 1.25rem; color: var(--sim-gold-ink); }
+.sim-contact-page .sim-contact-faq summary::after { content: '+'; font-size: 1.25rem; color: var(--sim-black); }
 .sim-contact-page .sim-contact-faq details[open] summary::after { content: '−'; }
-.sim-contact-page .sim-contact-close { margin: 0; border-radius: 0; padding-block: clamp(2.25rem, 6vw, 4.5rem); background: #f4ead5; }
+.sim-contact-page .sim-contact-close {
+  margin: 0;
+  border-radius: 0;
+  padding-block: clamp(2.25rem, 6vw, 4.5rem);
+  color: var(--sim-white);
+  background: #191919;
+}
+.sim-contact-page .sim-contact-close h2 {
+  max-width: 24ch;
+  margin-inline: auto;
+  color: inherit;
+  text-wrap: balance;
+}
+.sim-contact-page .sim-contact-close .btn {
+  color: var(--sim-black);
+  background: var(--sim-white);
+  outline-offset: 4px;
+}
+.sim-contact-page .sim-contact-close .btn:hover { background: #efefed; }
+.sim-contact-page .sim-contact-close .btn:focus-visible { outline-color: var(--sim-white); }
 
 @media (max-width: 700px) {
   .sim-contact-page .contact-form-fields, .sim-contact-page .sim-contact-methods { grid-template-columns: minmax(0, 1fr); }
@@ -774,3 +837,23 @@ body .studio-main .sim-blog-card h3 { margin: 0; font-size: var(--sim-card-title
 .sim-article-copy img { display: block; max-width: 100%; height: auto; margin: 1.5em auto; }
 
 .sim-service-photo[src="/studio/client/production-batch.webp"] { object-position: center 77%; }
+
+[data-live-collection] [hidden] { display: none !important; }
+@media (max-width: 700px) {
+  .studio-main .filters[data-instant] select { grid-column: 1 / -1; width: 100%; }
+}
+
+.shop-collection-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .95rem;
+  margin: 0 0 1.25rem;
+}
+.shop-collection-links a, .collection-page-links a {
+  color: var(--sim-gold-ink);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.collection-page-links, .shop-page > .shop-description { margin: 0 0 1.25rem; }
+.shop-page > .shop-description, .custom-order-guide p { max-width: 66ch; }
+.custom-order-guide h3 { font-size: 1.125rem; }

@@ -8,7 +8,7 @@ export function BulkPage({ quote, heading, description }: { quote: string; headi
     <section className="sim-draft-hero sim-bulk-hero">
       <div className="sim-service-width">
         <small>Bulk production</small>
-        <h1>{heading ? heading.split(/(\bproduction\b)/i).map((part, index) => index % 2 ? <em key={index}>{part}</em> : part) : <>A <em>production</em><br />partner for your label.</>}</h1>
+        <h1>{heading ? heading.split(/(\bproduction\b)/i).map((part, index) => index % 2 ? <em key={index}>{part}</em> : part) : <>Small-batch garment<br /><em>production</em> in Nigeria.</>}</h1>
         <p>{description || 'We produce kaftans, senator sets and other native menswear for clothing brands.'}</p>
         <p><strong>Minimum order: 10 pieces</strong></p>
         <a className="btn" href={quote}>Request a quote</a>
@@ -46,11 +46,11 @@ export function AcademyPage({ programmes, contact, heading, description }: { pro
       <div className="sim-service-width sim-service-split">
         <div>
           <small>SIM One Fashion Academy</small>
-          <h1>{heading || 'Learn on the workshop floor.'}</h1>
+          <h1>{heading || 'Fashion apprenticeship in Jos'}</h1>
           <p>{description || 'Training for aspiring designers and practising tailors. Learn pattern drafting, fabric cutting, industrial sewing and the business of fashion.'}</p>
           <a className="btn" href="#programme">View programme</a>
         </div>
-        <img className="sim-academy-mentor" src="/studio/academy-stock-mentor.webp?v=8484131" alt="Fashion designer standing behind a rail of finished garments" fetchPriority="high" />
+        <img className="sim-academy-mentor" src="/studio/services/academy-mentor.webp" alt="Fashion designer wearing a measuring tape in a tailoring studio" fetchPriority="high" />
       </div>
     </section>
     <ul className="sim-service-strip" aria-label="Training benefits">
@@ -94,7 +94,7 @@ export function AcademyPage({ programmes, contact, heading, description }: { pro
 
 const faqs = [
   ['What services do you offer?', 'We specialise in men’s clothing, custom tailoring and garment production for individuals and fashion brands.'],
-  ['How can I place an order?', 'Send us a message on WhatsApp to discuss your preferred style and requirements.'],
+  ['How can I place an order?', 'Choose a piece or send us a design reference on WhatsApp. Include your size or measurements and delivery destination so we can confirm pricing and next steps.'],
   ['Do you make custom clothing?', 'Yes. Contact our team to discuss your design, fabric and fitting requirements.'],
   ['Can fashion brands work with you?', 'Yes. We offer garment production services for fashion brands. Get in touch to discuss your project.'],
   ['How can I get a quotation?', 'Share your requirements by email or WhatsApp so we can discuss pricing with you.'],
@@ -104,7 +104,7 @@ export function ContactPage({ form, details, socials, chat }: { form: ReactNode;
   return <div className="sim-service-page sim-contact-page">
     <section className="sim-draft-hero sim-contact-hero">
       <div className="sim-service-width">
-        <h1>Get in touch with our<br /> team today.</h1>
+        <h1>Contact our menswear studio<br /> in Jos</h1>
         {form}
         <div className="sim-contact-methods">{details}</div>
         {socials}

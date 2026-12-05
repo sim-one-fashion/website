@@ -1,9 +1,12 @@
+import { siteDescription, siteOrigin } from './seo';
 import { publicDb } from './studio';
 import document from './templates/storefront.html?raw';
 import { storefrontHeader } from './storefront-header';
 import { storefrontIcon } from './storefront-icon';
 
-const html = document.replace('<!-- storefront-icon -->', storefrontIcon).replace(
+const html = document.replaceAll('<!-- site-origin -->', siteOrigin)
+  .replaceAll('<!-- site-description -->', siteDescription)
+  .replace('<!-- storefront-icon -->', storefrontIcon).replace(
   '<!-- storefront-header -->',
   () => '<header class="ts-header sim-store-header">' + storefrontHeader('/') + '</header>',
 );
@@ -16,9 +19,15 @@ function escapeHtml(value: string) {
 
 function reviewCard(review: Review) {
   const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+  const source = review.source.trim();
+  const isGoogle = /^google(?: maps)?(?: reviews?)?$/i.test(source);
+  const sourceText = source && !isGoogle ? `<span>${escapeHtml(source)}</span>` : '';
+  const sourceLogo = isGoogle
+    ? '<img class="sim-review-google-mark" src="/brand/google-g.png" alt="Google review" width="18" height="18" loading="lazy">'
+    : '';
   return `<li class="sim-review-card"><div class="sim-review-author">
     <span class="sim-review-initial" aria-hidden="true">${escapeHtml(review.name.slice(0,1))}</span>
-    <div><strong>${escapeHtml(review.name)}</strong><span>${escapeHtml(review.source)}</span></div></div>
+    <div class="sim-review-profile"><strong>${escapeHtml(review.name)}</strong>${sourceText}</div>${sourceLogo}</div>
     <div class="sim-review-stars" role="img" aria-label="${review.rating} out of 5 stars">${stars}</div>
     <blockquote><p>${escapeHtml(review.description)}</p></blockquote></li>`;
 }

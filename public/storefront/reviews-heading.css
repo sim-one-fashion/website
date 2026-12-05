@@ -68,6 +68,14 @@
   font-size: 12px;
 }
 
+.sim-review-author .sim-review-google-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-inline-start: auto;
+  object-fit: contain;
+}
+
 .sim-review-initial {
   display: grid;
   place-items: center;

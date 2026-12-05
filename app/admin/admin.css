@@ -132,3 +132,8 @@ body:has(.admin-workspace) { background: var(--sim-white); }
   height: 3.625rem;
   object-fit: cover;
 }
+
+.admin-fabrics { display: grid; gap: .6rem; }
+.admin-fabrics :is(h3, p) { margin: 0; }
+.admin-fabrics .admin-field-row { align-items: end; }
+.admin-fabrics > button { justify-self: start; }

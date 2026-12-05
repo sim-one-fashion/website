@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { Eye, EyeOff } from 'lucide-react';
+import FabricPriceFields from '@/components/FabricPriceFields';
+import { fabricOptions } from '@/lib/fabric-options';
 import AdminImagePreview from '@/components/AdminImagePreview';
 import BrandLogo from '@/components/BrandLogo';
 import JournalAdmin from '@/components/JournalAdmin';
@@ -31,7 +33,7 @@ type Entry = {
   id?: string | number; name?: string; title?: string; slug?: string; status?: string;
   rating?: number; source?: string;
   section_key?: string; description?: string; price_kobo?: number; fee_kobo?: number;
-  category_id?: string; image_paths?: string[]; cover_image_path?: string;
+  category_id?: string; fabric_options?: unknown; image_paths?: string[]; cover_image_path?: string;
   registration_details?: string; draft_content?: PageCopy; published_content?: PageCopy;
   social_links?: Record<string, string | null>; email?: string; phone?: string; whatsapp_phone?: string; address?: string; announcement?: string;
 };
@@ -279,6 +281,16 @@ export default function Admin() {
         if (!category) payload.status = read('status');
         if (product) {
           payload.category_id = read('category_id') || null;
+          const fabricNames = form.getAll('fabric_name');
+          const fabricPrices = form.getAll('fabric_price');
+          const fabrics = form.getAll('fabric_id').map((id, index) => ({
+            id, name: String(fabricNames[index] ?? '').trim(), price: Math.round(Number(fabricPrices[index]) * 100),
+          }));
+          if (fabricOptions(fabrics).length !== fabrics.length) throw new Error('Enter a name and a valid price for every fabric.');
+          if (new Set(fabrics.map(fabric => fabric.name.toLowerCase())).size !== fabrics.length) {
+            throw new Error('Use a different name for each fabric option.');
+          }
+          payload.fabric_options = fabrics;
           let paths = (entry.image_paths || []).filter(path => !form.getAll('remove').includes(path));
           const newPhotos: string[] = [];
           const published = read('status') === 'published';
@@ -302,7 +314,7 @@ export default function Admin() {
             return target;
           }));
           payload.image_paths = paths;
-          payload.price_kobo = read('price') ? Math.round(Number(read('price')) * 100) : null;
+          payload.price_kobo = !fabrics.length && read('price') ? Math.round(Number(read('price')) * 100) : null;
           payload.description = read('description');
         }
         if (academy) {
@@ -412,8 +424,9 @@ export default function Admin() {
                         <option value="">Uncategorised</option>
                         {cats.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
                       </select></label>
-                      <Field name="price" label="Price in naira (optional)" value={entry.price_kobo != null ? entry.price_kobo / 100 : ''} type="number" />
+                      <Field name="price" label="Price in naira (for products without fabric options)" value={entry.price_kobo != null ? entry.price_kobo / 100 : ''} type="number" />
                     </div>}
+                    {product && <FabricPriceFields options={fabricOptions(entry.fabric_options)} />}
                     {academy && <Field name="price" label="Fee in naira (optional)" value={entry.fee_kobo != null ? entry.fee_kobo / 100 : ''} type="number" />}
                     {!category && <Area name="description" label={review ? 'Review text' : entry.section_key === 'testimonials' ? 'Customer quote' : product ? 'Description and sizes' : 'Description'}
                       value={entry.description || entry.draft_content?.description || entry.published_content?.description} />}

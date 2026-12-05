@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/brand/mobile-nav-clear.css?v=whatsapp2" />
         <link rel="stylesheet" href="/brand/social-brand.css" />
         <link rel="stylesheet" href="/brand/footer-white.css?v=contact-gold" />
-        <link rel="stylesheet" href="/store/store-brand.css?v=cart-count" />
+        <link rel="stylesheet" href="/store/store-brand.css?v=shared-cards" />
         <link rel="stylesheet" href="/brand/type-scale.css?v=hero2" />
       </head>
       <body>{children}</body>

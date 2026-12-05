@@ -1,25 +1,35 @@
 import type { Metadata } from 'next';
+import { collections, isCollectionSlug, resolveCollection } from '@/lib/collection-seo';
+import { notFound } from 'next/navigation';
 import Site from '@/components/Site';
 import { brandName, metaDescription, pageSeo, shareImage } from '@/lib/seo';
 import { media, publicDb } from '@/lib/studio';
 
 type QueryValue = string | string[] | undefined;
+const first = (value: QueryValue) => Array.isArray(value) ? value[0] : value;
+
 type Props = {
   params: Promise<{ path: string[] }>;
-  searchParams: Promise<{ category?: QueryValue; q?: QueryValue }>;
+  searchParams: Promise<{ category?: QueryValue; q?: QueryValue; fabric?: QueryValue }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [route, search] = await Promise.all([params, searchParams]);
   const [section, slug] = route.path;
-  if (!Object.hasOwn(pageSeo, section) || route.path.length > 2 || (slug && section !== 'shop' && section !== 'blog')) {
+  const collection = section === 'collections' && isCollectionSlug(slug) ? collections[slug] : undefined;
+  const isStandardPage = Object.hasOwn(pageSeo, section) && (!slug || section === 'shop' || section === 'blog');
+  if (route.path.length > 2 || (!collection && !isStandardPage)) {
     return { title: 'Page not found', robots: { index: false } };
   }
 
-  let [title, description]: [string, string] = [...pageSeo[section as keyof typeof pageSeo]];
-  let image = shareImage;
+  let [title, description]: [string, string] = collection
+    ? [collection.title, collection.description]
+    : [...pageSeo[section as keyof typeof pageSeo]];
+  let image: string = collection?.image ?? shareImage;
   let index = !search.q;
-  const canonical = slug ? '/' + section + '/' + encodeURIComponent(slug) : '/' + section;
+  const legacyCategory = section === 'shop' && !slug && !search.q ? resolveCollection(first(search.category)) : undefined;
+  const canonical = legacyCategory ? '/collections/' + legacyCategory
+    : slug ? '/' + section + '/' + encodeURIComponent(slug) : '/' + section;
 
   if (slug && section === 'shop') {
     const { data: product } = await publicDb.from('products').select('name,description,image_paths')
@@ -60,6 +70,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function Page({ params, searchParams }: Props) {
   const [{ path }, query] = await Promise.all([params, searchParams]);
-  const first = (value: QueryValue) => Array.isArray(value) ? value[0] : value;
-  return <Site parts={path} filter={first(query.category)} search={first(query.q)} />;
+  if (path[0] === 'collections') {
+    if (path.length !== 2 || !isCollectionSlug(path[1])) notFound();
+    return <Site parts={['shop']} filter={path[1]} collection={path[1]} />;
+  }
+  return <Site parts={path} filter={first(query.category)} search={first(query.q)} fabric={first(query.fabric)} />;
 }

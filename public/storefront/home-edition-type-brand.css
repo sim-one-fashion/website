@@ -40,26 +40,6 @@ body.home {
   margin-bottom: 1rem;
   padding-bottom: .45rem;
 }
-.home .sim-home-products article {
-  min-width: 0;
-  padding: clamp(6px, .8vw, 12px);
-  border: 1px solid var(--seam);
-  border-radius: 16px;
-  background: var(--sim-white);
-}
-.home .sim-home-products article img {
-  display: block;
-  border-radius: 10px;
-  aspect-ratio: 4 / 5;
-  background: var(--sim-gold-wash);
-}
-.home .sim-home-products article img[src$="jalabia.jpg"] { object-fit: contain; }
-.home .sim-home-products h3 {
-  margin: .7rem .25rem .25rem;
-  letter-spacing: -.025em;
-  line-height: 1.18;
-}
-.home .sim-home-products .store-buy { margin: .4rem .25rem .2rem; }
 .home .sim-shipping-info {
   border-top: 1px solid var(--seam);
   padding-top: 1.25rem;
@@ -67,8 +47,6 @@ body.home {
 .home .sim-home-blog-stories article > a { background: var(--sim-white); border-color: var(--seam); }
 @media (max-width: 767px) {
   .home .sim-home-products { gap: 14px 10px; }
-  .home .sim-home-products article { border-radius: 12px; }
-  .home .sim-home-products article img { border-radius: 7px; }
 }
 
 .home :is(.sim-home-blog, .sim-shipping-info, .sim-home-testimonial, .sim-store-items) {
@@ -126,11 +104,6 @@ body.home {
 .home .sim-store-hero-images { position: relative; isolation: isolate; }
 .home .sim-store-hero-images img.is-entering { position: absolute; inset: 0; }
 .home .sim-reviews { background: var(--paper); }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .home .sim-home-products article { transition: transform 200ms ease; }
-  .home .sim-home-products article:hover { transform: translateY(-3px); }
-}
-
 @media (761px <= width < 1024px) {
   .home .elementor.elementor-22130 .elementor-element-f670550 {
     display: grid;
@@ -211,3 +184,42 @@ body.home {
 
 .home .sim-hero-copy, .home .sim-hero-categories { position: relative; z-index: 2; }
 .home .sim-hero-categories a { pointer-events: auto; color: #121212; background: var(--sim-gold); }
+
+.home .sim-product-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+.home .sim-shop-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--sim-gold-ink);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.home .sim-home-products .shop-card-product {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  flex: 1;
+}
+.home .sim-category-action {
+  display: grid;
+  place-items: center;
+  min-height: 2.375rem;
+  margin: .2rem var(--card-inset) var(--card-inset);
+  padding: .35rem .4rem;
+  border: 1px solid var(--sim-gold);
+  border-radius: .45rem;
+  background: var(--sim-black);
+  color: var(--sim-gold);
+  font: 550 .875rem/1.25 var(--sim-font);
+  text-align: center;
+}
+.home .shop-card-product:is(:hover,:focus-visible) .sim-category-action {
+  background: #232323;
+  border-color: var(--sim-gold);
+}

@@ -173,3 +173,126 @@ body.store-cart-visible .store-feedback-visible { inset: 1rem 1rem auto auto; }
   color: var(--sim-black);
   font-variant-numeric: tabular-nums;
 }
+
+.store-fabric-link {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.store-fabric { gap: .75rem; width: 100%; }
+.store-fabric fieldset { border: 0; padding: 0; margin: 0; width: 100%; min-width: 0; }
+.store-fabric legend { font-weight: 600; padding: 0 0 .4rem; }
+.store-fabric label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .6rem;
+  align-items: center;
+  margin-bottom: .4rem;
+  padding: .7rem .65rem;
+  border: 1px solid #dedbd3;
+  border-radius: .5rem;
+  cursor: pointer;
+  font-size: .9375rem;
+}
+.store-fabric label:has(:checked) {
+  border-color: #9c7413;
+  background: #fcf7e8;
+}
+.store-fabric label input { margin: 0; accent-color: #8e6910; }
+.store-fabric label strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.store-fabric button:disabled { opacity: .55; cursor: default; }
+.store-fabric-selected[hidden] { display: none; }
+
+/* Product cards on the storefront and collection. */
+:is(.sim-home-products, .shop-page .grid) .shop-card {
+  --card-inset: clamp(.625rem, 2vw, .95rem);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #ece8df;
+  border-radius: .75rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.shop-card[hidden], .shop-card img[hidden] { display: none !important; }
+.shop-card-product { display: block; min-width: 0; }
+:is(.sim-home-products, .shop-page) .shop-card .shop-card-product {
+  color: var(--sim-black);
+  text-decoration: none;
+}
+:is(.sim-home-products, .shop-page) .shop-card .shop-card-product:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+:is(.sim-home-products, .shop-page) .shop-card .shop-card-product img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  padding: .35rem;
+  border-bottom: 1px solid #f1eee8;
+  border-radius: .75rem .75rem 0 0;
+  background: #fff;
+  object-fit: contain;
+  object-position: center;
+}
+:is(.sim-home-products, .shop-page) .shop-card .shop-card-product h3 {
+  margin: .65rem var(--card-inset) .4rem;
+  color: #3d3932;
+  font-size: clamp(.875rem, 1.55vw, .975rem);
+  font-weight: 475;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+:is(.sim-home-products, .shop-page) .shop-card :is(.store-buy, .store-price-on-enquiry) {
+  min-width: 0;
+  margin: auto var(--card-inset) var(--card-inset);
+}
+.shop-card .store-buy {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  gap: .45rem;
+}
+.shop-card .store-buy:empty { display: none; }
+.shop-card :is(.store-price, .store-price-on-enquiry) {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--sim-black);
+  font-size: .875rem;
+  font-weight: 560;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.shop-card [data-store-price] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.sim-home-products, .shop-page) .shop-card .store-buy :is(button, .store-fabric-link) {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  width: 100%;
+  margin: 0;
+  padding: .35rem .4rem;
+  border: 1px solid #e7e0d1;
+  border-radius: .45rem;
+  background: #faf8f3;
+  color: #474031;
+  font: 500 .875rem/1.25 var(--sim-font);
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+}
+:is(.sim-home-products, .shop-page) .shop-card .store-buy :is(button, .store-fabric-link):hover {
+  border-color: var(--sim-gold-rule);
+  background: var(--sim-gold-tint);
+}
+.shop-card :is(a, button):focus-visible {
+  outline: 2px solid var(--sim-gold-ink);
+  outline-offset: 2px;
+}
