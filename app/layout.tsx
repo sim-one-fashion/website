@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: { default: brandName, template: "%s | " + brandName },
-  icons: { icon: { url: storefrontIcon, type: "image/png", sizes: "32x32" } },
+  icons: { icon: { url: storefrontIcon, type: "image/png", sizes: "96x96" } },
   description: siteDescription,
 };
 
