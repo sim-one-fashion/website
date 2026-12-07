@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import Markdown from 'react-markdown';
 import AdminImagePreview from './AdminImagePreview';
+import { journalImageAccept, prepareJournalImage } from '@/lib/journal-image';
 
 type Post = {
   id: string;
@@ -120,10 +121,6 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
   async function insertPhoto(file?: File) {
     const field = editor.current;
     if (!file || !field || locked.current) return;
-    if (!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-      setMessage('Choose a JPEG, PNG, WebP or AVIF image under 5 MB.');
-      return;
-    }
     const start = field.selectionStart, end = field.selectionEnd;
     const description = window.prompt('Describe the photo for readers', '');
     if (description === null) return;
@@ -133,13 +130,14 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
     setMessage('');
     try {
       const bucket = db.storage.from('public-media');
-      const path = crypto.randomUUID() + '.' + (file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1]);
-      const { error } = await bucket.upload(path, file, { contentType: file.type });
+      const image = await prepareJournalImage(file);
+      const path = crypto.randomUUID() + '.' + (image.type === 'image/webp' ? 'webp' : 'png');
+      const { error } = await bucket.upload(path, image, { contentType: image.type });
       if (error) throw error;
       const url = bucket.getPublicUrl(path).data.publicUrl;
       change(body.slice(0,start) + '\n\n![' + alt + '](' + url + ')\n\n' + body.slice(end));
-    } catch {
-      setMessage('The photo could not be uploaded. Your article text is still here.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'The photo could not be uploaded. Your article text is still here.');
     } finally { locked.current = false; setBusy(false); }
   }
 
@@ -178,12 +176,10 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
       let cover = fields.has('remove_cover') ? null : entry.cover_image_path || null;
       const file = fields.get('cover');
       if (file instanceof File && file.size) {
-        if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type) || file.size > 5 * 1024 * 1024) {
-          throw new Error('Choose a JPEG, PNG, WebP or AVIF image under 5 MB.');
-        }
-        const extension = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
+        const image = await prepareJournalImage(file);
+        const extension = image.type === 'image/webp' ? 'webp' : 'png';
         const path = 'journal/' + crypto.randomUUID() + '.' + extension;
-        const { error } = await db.storage.from('draft-media').upload(path, file, { contentType: file.type });
+        const { error } = await db.storage.from('draft-media').upload(path, image, { contentType: image.type });
         if (error) throw error;
         uploaded = path;
         cover = 'draft:' + path;
@@ -247,7 +243,7 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
         <button type="button" disabled={preview || !redo.current.length} onClick={() => history(false)}>Redo</button>
         <button type="button" aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? 'Edit text' : 'Preview article'}</button>
       </div>
-      {!preview && <label>Insert a public photo at the cursor<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={event => {
+      {!preview && <label>Insert a public photo at the cursor<input type="file" accept={journalImageAccept} onChange={event => {
         const file = event.target.files?.[0];
         event.target.value = '';
         void insertPhoto(file);
@@ -260,7 +256,7 @@ function ArticleEditor({ db, entry, categories, onClose, onSave }: {
           }
         }} rows={12} /></label>}
       {entry.cover_image_path && <AdminImagePreview db={db} path={entry.cover_image_path} alt="Current blog cover" />}
-      <label>{entry.cover_image_path ? 'Replace cover image' : 'Cover image'}<input type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/avif" /></label>
+      <label>{entry.cover_image_path ? 'Replace cover image' : 'Cover image'}<input type="file" name="cover" accept={journalImageAccept} /></label>
       {entry.cover_image_path && <label>Remove current cover<input type="checkbox" name="remove_cover" /></label>}
       <label>Publication<select value={mode} onChange={event => setMode(event.target.value)}>
         <option value="draft">Save as draft</option>
